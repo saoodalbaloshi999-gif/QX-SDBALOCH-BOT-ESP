@@ -1,1 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SD BALOCH QX BOT</title>
 
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080808;
+ color:#eee;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:22px 16px;
+ text-align:center;
+ border-bottom:1px solid #57451c;
+ background:linear-gradient(120deg,#080808,#211a0b,#080808);
+}
+.logo{
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:2px;
+ color:#e8bd58;
+ text-shadow:0 0 18px #a77c24;
+}
+.subtitle{
+ color:#a99a75;
+ font-size:10px;
+ letter-spacing:4px;
+ margin-top:8px;
+}
+.status{
+ margin-top:14px;
+ color:#d8b65b;
+ font-size:12px;
+}
+nav{
+ display:flex;
+ gap:10px;
+ padding:15px;
+}
+nav button{
+ flex:1;
+ padding:14px 5px;
+ border:1px solid #8b6b2a;
+ border-radius:9px;
+ color:#d8b65b;
+ background:#15120b;
+ font-weight:bold;
+}
+nav button.active{
+ background:linear-gradient(120deg,#a87920,#f2d17b);
+ color:#090909;
+}
+.container{padding:15px;max-width:850px;margin:auto}
+.card{
+ background:linear-gradient(145deg,#171717,#0c0c0c);
+ border:1px solid #4b3b1b;
+ border-radius:15px;
+ padding:17px;
+ margin-bottom:16px;
+ box-shadow:0 8px 25px #000;
+}
+h2{color:#e7c36d;font-size:17px;margin-bottom:15px}
+label{display:block;color:#aaa;font-size:12px;margin:12px 0 7px}
+select,input{
+ width:100%;
+ padding:13px;
+ background:#090909;
+ color:#f0d58e;
+ border:1px solid #665126;
+ border-radius:8px;
+ outline:none;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.goldbtn{
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(110deg,#98701f,#f1d27a,#a87921);
+ color:#080808;
+ font-weight:900;
+ font-size:15px;
+ margin-top:18px;
+}
+.chart{
+ height:220px;
+ background:radial-gradient(ellipse,#1d1a12,#080808);
+ border:1px solid #54421d;
+ border-radius:12px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ color:#a99a75;
+ padding:20px;
+ line-height:1.8;
+}
+.result{
+ text-align:center;
+ padding:20px 8px;
+ border:1px solid #665126;
+ border-radius:12px;
+ margin-top:15px;
+}
+.result strong{
+ display:block;
+ font-size:27px;
+ color:#e8c36b;
+ margin:10px;
+}
+.small{font-size:11px;color:#888;line-height:1.7}
+.hidden{display:none}
+footer{
+ text-align:center;
+ color:#75643c;
+ font-size:11px;
+ padding:25px;
+}
+@media(max-width:420px){
+ .grid{gap:8px}
+ .logo{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">SD BALOCH</div>
+ <div style="color:#fff;font-size:18px;font-weight:bold;margin-top:5px">QX BOT</div>
+ <div class="subtitle">QUANTUM TRADING INTELLIGENCE</div>
+ <div class="status">◆ ANALYSIS TERMINAL</div>
+</header>
+
+<nav>
+ <button id="qxTab" class="active" onclick="showPage('qx')">QX TRADING</button>
+ <button id="tvTab" onclick="showPage('tv')">TRADINGVIEW</button>
+</nav>
+
+<div class="container">
+
+<section id="qx">
+ <div class="card">
+  <h2>◆ QX MARKET TERMINAL</h2>
+  <label>Select Market Pair</label>
+  <select id="qxPair">
+   <option>EUR/USD</option>
+   <option>GBP/USD</option>
+   <option>USD/JPY</option>
+   <option>USD/CHF</option>
+   <option>AUD/USD</option>
+   <option>EUR/GBP</option>
+   <option>EUR/JPY</option>
+   <option>GBP/JPY</option>
+   <option>EUR/USD OTC</option>
+   <option>GBP/USD OTC</option>
+   <option>USD/JPY OTC</option>
+  </select>
+
+  <div class="grid">
+   <div>
+    <label>Chart Timeframe</label>
+    <select id="qxFrame">
+     <option>5 seconds</option>
+     <option>15 seconds</option>
+     <option>30 seconds</option>
+     <option selected>1 minute</option>
+     <option>5 minutes</option>
+     <option>15 minutes</option>
+     <option>30 minutes</option>
+     <option>1 hour</option>
+     <option>4 hours</option>
+     <option>1 day</option>
+     <option>Custom</option>
+    </select>
+   </div>
+   <div>
+    <label>Analysis Duration</label>
+    <select id="qxTimer">
+     <option>30 seconds</option>
+     <option selected>1 minute</option>
+     <option>2 minutes</option>
+     <option>5 minutes</option>
+     <option>10 minutes</option>
+     <option>Custom</option>
+    </select>
+   </div>
+  </div>
+
+  <label>Custom timeframe (if selected)</label>
+  <input id="qxCustomFrame" type="number" placeholder="Enter minutes">
+
+  <label>Custom analysis timer (seconds)</label>
+  <input id="qxCustomTimer" type="number" placeholder="Enter seconds">
+
+  <button class="goldbtn" onclick="startAnalysis('qx')">START QX ANALYSIS</button>
+ </div>
+
+ <div class="card">
+  <h2>LIVE QX CHART</h2>
+  <div class="chart">
+   LIVE QX DATA CONNECTION NOT CONFIGURED<br>
+   Real Quotex candles will appear after verified data integration.
+  </div>
+ </div>
+</section>
+
+<section id="tv" class="hidden">
+ <div class="card">
+  <h2>◆ TRADINGVIEW MARKET TERMINAL</h2>
+  <label>Select Market Pair</label>
+  <select id="tvPair">
+   <option>EUR/USD</option>
+   <option>GBP/USD</option>
+   <option>USD/JPY</option>
+   <option>BTC/USD</option>
+   <option>ETH/USD</option>
+   <option>GOLD</option>
+   <option>NASDAQ</option>
+   <option>SPX</option>
+  </select>
+
+  <div class="grid">
+   <div>
+    <label>Chart Timeframe</label>
+    <select id="tvFrame">
+     <option>1 minute</option>
+     <option>5 minutes</option>
+     <option>15 minutes</option>
+     <option>30 minutes</option>
+     <option>1 hour</option>
+     <option>4 hours</option>
+     <option>1 day</option>
+     <option>1 week</option>
+     <option>Custom</option>
+    </select>
+   </div>
+   <div>
+    <label>Analysis Duration</label>
+    <select id="tvTimer">
+     <option>30 seconds</option>
+     <option selected>1 minute</option>
+     <option>2 minutes</option>
+     <option>5 minutes</option>
+     <option>10 minutes</option>
+     <option>Custom</option>
+    </select>
+   </div>
+  </div>
+
+  <label>Custom timeframe (minutes)</label>
+  <input id="tvCustomFrame" type="number" placeholder="Enter minutes">
+
+  <label>Custom analysis timer (seconds)</label>
+  <input id="tvCustomTimer" type="number" placeholder="Enter seconds">
+
+  <button class="goldbtn" onclick="startAnalysis('tv')">START TRADINGVIEW ANALYSIS</button>
+ </div>
+
+ <div class="card">
+  <h2>LIVE TRADINGVIEW CHART</h2>
+  <div class="chart">
+   MARKET DATA CONNECTION NOT CONFIGURED<br>
+   Verified live market data will appear after integration.
+  </div>
+ </div>
+</section>
+
+<div class="card">
+ <h2>AI ANALYSIS MONITOR</h2>
+ <div class="chart" id="monitor">
+  SYSTEM READY<br>
+  Waiting for analysis command.
+ </div>
+ <div class="result">
+  <div class="small">FINAL SIGNAL</div>
+  <strong id="signal">WAITING</strong>
+  <div id="probability">UP: --% &nbsp; DOWN: --%</div>
+  <p class="small" id="verification" style="margin-top:12px">
+   No verified market data connected.
+  </p>
+ </div>
+</div>
+
+</div>
+
+<footer>
+ SD BALOCH QX BOT · LUXURY TRADING TERMINAL<br>
+ Analysis only · No automatic trade execution
+</footer>
+
+<script>
+function showPage(page){
+ document.getElementById('qx').classList.toggle('hidden',page!=='qx');
+ document.getElementById('tv').classList.toggle('hidden',page!=='tv');
+ document.getElementById('qxTab').classList.toggle('active',page==='qx');
+ document.getElementById('tvTab').classList.toggle('active',page==='tv');
+}
+
+function startAnalysis(type){
+ const prefix=type==='qx'?'qx':'tv';
+ const timer=document.getElementById(prefix+'Timer').value;
+ const custom=document.getElementById(prefix+'CustomTimer').value;
+ let seconds=parseInt(timer);
+ if(timer==='Custom') seconds=parseInt(custom);
+ else seconds=parseInt(timer);
+
+ if(!seconds || seconds<1){
+  alert('Please enter a valid analysis timer.');
+  return;
+ }
+
+ document.getElementById('signal').innerText='WAITING';
+ document.getElementById('probability').innerText='UP: --% | DOWN: --%';
+ document.getElementById('verification').innerText='Live data is not connected. No prediction will be fabricated.';
+ let left=seconds;
+ const monitor=document.getElementById('monitor');
+
+ monitor.innerHTML='INITIALIZING ANALYSIS...<br>'+type.toUpperCase()+' SYSTEM';
+
+ const interval=setInterval(()=>{
+  left--;
+  monitor.innerHTML='ANALYSIS SESSION<br>'+type.toUpperCase()+
+   '<br>Time remaining: '+left+' seconds<br>Waiting for verified live market feed...';
+
+  if(left<=0){
+   clearInterval(interval);
+   monitor.innerHTML='ANALYSIS TIMER COMPLETE<br>Market data connection required.';
+   document.getElementById('signal').innerText='UNVERIFIED';
+   document.getElementById('verification').innerText='No real market feed connected. Signal and accuracy cannot be calculated yet.';
+  }
+ },1000);
+}
+</script>
+
+</body>
+</html>
