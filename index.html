@@ -4,559 +4,348 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SD BALOCH QX BOT</title>
+<script src="https://s3.tradingview.com/tv.js"></script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-:root{
- --gold:#f5c451;
- --bg:#080a0f;
- --panel:#11151e;
- --text:#f4f4f4;
-}
-
+*{box-sizing:border-box}
 body{
- background:radial-gradient(circle at top,#202638,#080a0f 55%);
- color:var(--text);
- font-family:Arial,sans-serif;
- min-height:100vh;
- overflow-x:hidden;
+ margin:0;background:#080a0f;color:#eee;
+ font-family:Arial,sans-serif;padding:20px
 }
-
-header{
- padding:18px 12px;
- text-align:center;
- background:linear-gradient(135deg,#161b27,#080a0f);
- border-bottom:1px solid #b58b36;
- box-shadow:0 5px 25px #000;
+header{text-align:center;color:#f5c451;font-size:25px;
+ font-weight:bold;margin:15px 0 25px}
+.tabs{text-align:center;margin-bottom:22px}
+button,select,input{
+ border:1px solid #8c6b28;border-radius:12px;
+ padding:14px;background:#10131d;color:white;
+ font-size:16px
 }
-
-.logo{
- font-size:clamp(22px,5vw,35px);
- font-weight:900;
- letter-spacing:2px;
- color:var(--gold);
- text-shadow:0 0 10px #d49a27,0 0 25px #8d651c;
- animation:glow 3s infinite alternate;
+.tabs button{margin:5px;color:#f5c451}
+button{cursor:pointer}
+button.active,.analyze{
+ background:linear-gradient(120deg,#f8d779,#bd841d,#f5c451);
+ color:#080808;font-weight:bold
 }
-
-@keyframes glow{
- from{text-shadow:0 0 8px #c18b25}
- to{text-shadow:0 0 22px #ffd76b,0 0 35px #9b6c1d}
+.card{
+ background:#141824;border:1px solid #59451e;
+ border-radius:20px;padding:20px;margin-bottom:22px
 }
-
-.subtitle{
- color:#aaa;
- font-size:11px;
- letter-spacing:4px;
- margin-top:7px;
+h2{color:#f5c451}
+label{display:block;margin:20px 0 8px;color:#aaa}
+select,input{width:100%;margin-bottom:5px}
+.chart{
+ width:100%;height:430px;border:1px solid #806329;
+ border-radius:14px;overflow:hidden;background:#000
 }
-
-.dots{
- display:flex;
- justify-content:center;
- gap:13px;
- margin-top:13px;
+.analyze{width:100%;padding:18px;margin-top:20px;font-size:18px}
+.result{
+ border:1px dashed #a17a35;padding:20px;
+ margin-top:20px;border-radius:14px;
+ color:#f5c451;line-height:1.7;overflow-wrap:anywhere
 }
-
-.dot{
- width:11px;
- height:11px;
- border-radius:50%;
- animation:blink 1.2s infinite alternate;
-}
-
-.green{background:#00ff78;box-shadow:0 0 13px #00ff78}
-.red{background:#ff304d;box-shadow:0 0 13px #ff304d;animation-delay:.4s}
-.blue{background:#238bff;box-shadow:0 0 13px #238bff;animation-delay:.8s}
-
-@keyframes blink{
- from{opacity:.25;transform:scale(.8)}
- to{opacity:1;transform:scale(1.3)}
-}
-
-nav{
- display:flex;
- justify-content:center;
- gap:12px;
- padding:16px 8px;
- flex-wrap:wrap;
-}
-
-.navbtn{
- border:1px solid #b68a36;
- background:linear-gradient(145deg,#29251b,#10131a);
- color:var(--gold);
- padding:12px 23px;
- border-radius:12px;
- font-weight:bold;
- cursor:pointer;
- box-shadow:5px 5px 12px #000,-2px -2px 8px #303030;
- transition:.3s;
-}
-
-.navbtn:hover,.navbtn.active{
- transform:translateY(-3px);
- background:linear-gradient(135deg,#d5a63f,#76551b);
- color:#080808;
- box-shadow:0 0 20px #c99a3b;
-}
-
-.container{
- width:min(1100px,94%);
- margin:10px auto 40px;
-}
-
-.page{display:none;animation:appear .5s}
+.note{color:#aaa;font-size:13px;line-height:1.6}
+.page{display:none}
 .page.active{display:block}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.panel{
- background:linear-gradient(145deg,#171d29,#0c1018);
- border:1px solid #493a20;
- border-radius:17px;
- padding:17px;
- margin-bottom:17px;
- box-shadow:8px 8px 22px #000, inset 0 1px 1px #343434;
-}
-
-h2{
- color:var(--gold);
- font-size:19px;
- margin-bottom:15px;
-}
-
-h3{
- color:#e8c46d;
- font-size:14px;
- margin:15px 0 9px;
-}
-
-label{
- display:block;
- color:#aaa;
- font-size:12px;
- margin:12px 0 7px;
-}
-
-select,input{
- width:100%;
- padding:13px;
- border-radius:9px;
- border:1px solid #554322;
- background:#090d14;
- color:white;
- outline:none;
- font-size:14px;
-}
-
-select:focus,input:focus{
- border-color:var(--gold);
- box-shadow:0 0 9px #b68a36;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-
-.chartbox{
- height:430px;
- width:100%;
- overflow:hidden;
- border-radius:12px;
- border:1px solid #6c5224;
- background:#090d14;
-}
-
-.chartbox iframe{
- width:100%;
- height:100%;
- border:0;
-}
-
-.chartnote{
- font-size:11px;
- color:#999;
- margin-top:10px;
- line-height:1.5;
-}
-
-.goldbtn{
- width:100%;
- padding:15px;
- margin-top:17px;
- border:0;
- border-radius:11px;
- background:linear-gradient(135deg,#ffe18a,#b57b1d,#f5c451);
- color:#171006;
- font-size:15px;
- font-weight:900;
- cursor:pointer;
- box-shadow:0 5px 15px #000,0 0 13px #9c7025;
- transition:.3s;
-}
-
-.goldbtn:hover{
- transform:translateY(-3px) scale(1.01);
- box-shadow:0 0 24px #e7b94f;
-}
-
-.status{
- text-align:center;
- padding:15px;
- border:1px dashed #66502a;
- background:#0a0d13;
- border-radius:10px;
- margin-top:15px;
- color:#f1c65e;
- font-size:13px;
- line-height:1.6;
-}
-
-.badge{
- display:inline-block;
- padding:5px 9px;
- border-radius:5px;
- background:#282216;
- color:#e8c46d;
- font-size:10px;
- margin-bottom:12px;
-}
-
-footer{
- text-align:center;
- padding:22px;
- color:#777;
- font-size:11px;
- border-top:1px solid #29251b;
-}
-
-@media(max-width:600px){
- .grid{grid-template-columns:1fr}
- .chartbox{height:350px}
- .panel{padding:13px}
- .navbtn{padding:11px 16px}
-}
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="logo">SD BALOCH QX BOT</div>
- <div class="subtitle">SMART TRADING ANALYSIS SYSTEM</div>
- <div class="dots">
-  <span class="dot green"></span>
-  <span class="dot red"></span>
-  <span class="dot blue"></span>
- </div>
-</header>
+<header>SD BALOCH QX BOT</header>
 
-<nav>
- <button class="navbtn active" onclick="showPage('qx',this)">QX TRADING</button>
- <button class="navbtn" onclick="showPage('tv',this)">TRADINGVIEW</button>
-</nav>
-
-<div class="container">
+<div class="tabs">
+<button id="qxTab" class="active" onclick="showPage('qx')">QX TRADING</button>
+<button id="tvTab" onclick="showPage('tv')">TRADINGVIEW</button>
+</div>
 
 <!-- QX PAGE -->
+<div id="qx" class="page active">
 
-<section id="qx" class="page active">
+<div class="card">
+<h2>QX Market Dashboard</h2>
 
- <div class="panel">
-  <span class="badge">QX TRADING TERMINAL</span>
-  <h2>QX Market Dashboard</h2>
+<label>Market Category</label>
+<select id="qxCategory" onchange="updatePairs('qx')">
+<option>Forex</option>
+<option>Metals</option>
+<option>Crypto</option>
+<option>Indices</option>
+<option>Quotex OTC</option>
+</select>
 
-  <div class="grid">
-   <div>
-    <label>Market Category</label>
-    <select id="qxCategory" onchange="updatePairs('qx')">
-     <option value="forex">Forex</option>
-     <option value="metals">Metals</option>
-     <option value="crypto">Crypto</option>
-     <option value="indices">Indices</option>
-     <option value="otc">Quotex OTC</option>
-    </select>
-   </div>
+<label>Select Trading Pair</label>
+<select id="qxPair" onchange="loadChart('qx')"></select>
 
-   <div>
-    <label>Select Trading Pair</label>
-    <select id="qxPair" onchange="loadChart('qx')"></select>
-   </div>
+<label>Chart Timeframe</label>
+<select id="qxTime">
+<option value="1">1 Minute</option>
+<option value="5">5 Minutes</option>
+<option value="15">15 Minutes</option>
+<option value="30">30 Minutes</option>
+<option value="60">1 Hour</option>
+<option value="240">4 Hours</option>
+<option value="D">1 Day</option>
+</select>
 
-   <div>
-    <label>Chart Timeframe</label>
-    <select id="qxChartTime" onchange="loadChart('qx')">
-     <option value="1">1 Minute</option>
-     <option value="5">5 Minutes</option>
-     <option value="15">15 Minutes</option>
-     <option value="30">30 Minutes</option>
-     <option value="60">1 Hour</option>
-     <option value="240">4 Hours</option>
-     <option value="D">1 Day</option>
-    </select>
-   </div>
+<label>Analysis / Trade Duration</label>
+<select id="qxDuration">
+<option value="60">1 Minute</option>
+<option value="90">1.5 Minutes</option>
+<option value="120">2 Minutes</option>
+<option value="180">3 Minutes</option>
+<option value="300">5 Minutes</option>
+<option value="600">10 Minutes</option>
+<option value="900">15 Minutes</option>
+<option value="1800">30 Minutes</option>
+<option value="3600">1 Hour</option>
+<option value="custom">Custom</option>
+</select>
 
-   <div>
-    <label>Analysis / Trade Duration</label>
-    <select id="qxDuration" onchange="toggleCustom('qx')">
-     <option value="60">1 Minute</option>
-     <option value="90">1.5 Minutes</option>
-     <option value="120">2 Minutes</option>
-     <option value="180">3 Minutes</option>
-     <option value="300">5 Minutes</option>
-     <option value="600">10 Minutes</option>
-     <option value="900">15 Minutes</option>
-     <option value="custom">Custom Duration</option>
-    </select>
-   </div>
-  </div>
-
-  <div id="qxCustomBox" style="display:none">
-   <label>Custom Duration (Seconds)</label>
-   <input id="qxCustom" type="number" min="1" max="86400" placeholder="Example: 90">
-  </div>
- </div>
-
- <div class="panel">
-  <h2>QX Reference Chart</h2>
-  <div class="chartbox" id="qxChart"></div>
-  <p class="chartnote">
-   This is a TradingView reference chart. It is not the actual Quotex
-   OTC feed. OTC chart data is not connected.
-  </p>
- </div>
-
- <div class="panel">
-  <h2>Market Analysis</h2>
-  <p class="chartnote">
-   Analysis engine requires a verified live OHLC data connection.
-   No fake signals will be generated.
-  </p>
-  <button class="goldbtn" onclick="startAnalysis()">
-   START MARKET ANALYSIS
-  </button>
-  <div class="status" id="qxStatus">
-   SYSTEM READY — VERIFIED DATA CONNECTION REQUIRED
-  </div>
- </div>
-
-</section>
-
-
-<!-- TRADINGVIEW PAGE -->
-
-<section id="tv" class="page">
-
- <div class="panel">
-  <span class="badge">LIVE REFERENCE CHART</span>
-  <h2>TradingView Dashboard</h2>
-
-  <div class="grid">
-   <div>
-    <label>Market Category</label>
-    <select id="tvCategory" onchange="updatePairs('tv')">
-     <option value="forex">Forex</option>
-     <option value="metals">Metals</option>
-     <option value="crypto">Crypto</option>
-     <option value="indices">Indices</option>
-     <option value="otc">Quotex OTC</option>
-    </select>
-   </div>
-
-   <div>
-    <label>Select Pair</label>
-    <select id="tvPair" onchange="loadChart('tv')"></select>
-   </div>
-
-   <div>
-    <label>Chart Timeframe</label>
-    <select id="tvChartTime" onchange="loadChart('tv')">
-     <option value="1">1 Minute</option>
-     <option value="5">5 Minutes</option>
-     <option value="15">15 Minutes</option>
-     <option value="30">30 Minutes</option>
-     <option value="60">1 Hour</option>
-     <option value="240">4 Hours</option>
-     <option value="D">1 Day</option>
-     <option value="W">1 Week</option>
-    </select>
-   </div>
-  </div>
- </div>
-
- <div class="panel">
-  <h2>TradingView Professional Chart</h2>
-  <div class="chartbox" id="tvChart"></div>
-  <p class="chartnote">
-   Chart supplied by TradingView. Custom candle intervals and
-   Quotex OTC data are not supported by this embed.
-  </p>
- </div>
-
-</section>
+<input id="qxCustom" type="number" min="1"
+placeholder="Custom duration in seconds" style="display:none">
 
 </div>
 
-<footer>
- SD BALOCH QX BOT • PREMIUM TRADING INTERFACE
-</footer>
+<div class="card">
+<h2>QX Reference Chart</h2>
+<div id="qxChart" class="chart"></div>
+<p class="note">Reference chart only. This is not the actual Quotex OTC feed.</p>
+</div>
 
+<div class="card">
+<h2>Market Analysis</h2>
+<button class="analyze" onclick="analyze('qx')">START MARKET ANALYSIS</button>
+<div id="qxResult" class="result">
+Ready. Select a pair and start analysis.
+</div>
+</div>
+</div>
+
+<!-- TRADINGVIEW PAGE -->
+<div id="tv" class="page">
+
+<div class="card">
+<h2>TradingView Dashboard</h2>
+
+<label>Market Category</label>
+<select id="tvCategory" onchange="updatePairs('tv')">
+<option>Forex</option>
+<option>Metals</option>
+<option>Crypto</option>
+<option>Indices</option>
+<option>Quotex OTC</option>
+</select>
+
+<label>Select Trading Pair</label>
+<select id="tvPair" onchange="loadChart('tv')"></select>
+
+<label>Chart Timeframe</label>
+<select id="tvTime">
+<option value="1">1 Minute</option>
+<option value="5">5 Minutes</option>
+<option value="15">15 Minutes</option>
+<option value="30">30 Minutes</option>
+<option value="60">1 Hour</option>
+<option value="240">4 Hours</option>
+<option value="D">1 Day</option>
+</select>
+
+<label>Analysis / Trade Duration</label>
+<select id="tvDuration">
+<option value="60">1 Minute</option>
+<option value="90">1.5 Minutes</option>
+<option value="120">2 Minutes</option>
+<option value="180">3 Minutes</option>
+<option value="300">5 Minutes</option>
+<option value="600">10 Minutes</option>
+<option value="900">15 Minutes</option>
+<option value="1800">30 Minutes</option>
+<option value="3600">1 Hour</option>
+<option value="custom">Custom</option>
+</select>
+
+<input id="tvCustom" type="number" min="1"
+placeholder="Custom duration in seconds" style="display:none">
+</div>
+
+<div class="card">
+<h2>TradingView Live Reference Chart</h2>
+<div id="tvChart" class="chart"></div>
+</div>
+
+<div class="card">
+<h2>TradingView Market Analysis</h2>
+<button class="analyze" onclick="analyze('tv')">START MARKET ANALYSIS</button>
+<div id="tvResult" class="result">
+Ready. Select a pair and start analysis.
+</div>
+</div>
+</div>
 
 <script>
+const WORKER =
+"https://sd-baloch-ai-engine.saoodalbaloshi999.workers.dev";
 
-const markets={
-
-forex:{
- "EUR/USD":"FX:EURUSD",
- "GBP/USD":"FX:GBPUSD",
- "USD/JPY":"FX:USDJPY",
- "USD/CHF":"FX:USDCHF",
- "AUD/USD":"FX:AUDUSD",
- "NZD/USD":"FX:NZDUSD",
- "USD/CAD":"FX:USDCAD",
- "EUR/GBP":"FX:EURGBP",
- "EUR/JPY":"FX:EURJPY",
- "GBP/JPY":"FX:GBPJPY",
- "AUD/JPY":"FX:AUDJPY",
- "EUR/AUD":"FX:EURAUD",
- "GBP/AUD":"FX:GBPAUD",
- "EUR/CAD":"FX:EURCAD",
- "GBP/CAD":"FX:GBPCAD",
- "AUD/CAD":"FX:AUDCAD",
- "NZD/JPY":"FX:NZDJPY",
- "CHF/JPY":"FX:CHFJPY"
+const markets = {
+Forex:{
+"EUR/USD":"FX:EURUSD",
+"GBP/USD":"FX:GBPUSD",
+"USD/JPY":"FX:USDJPY",
+"USD/CHF":"FX:USDCHF",
+"AUD/USD":"FX:AUDUSD",
+"NZD/USD":"FX:NZDUSD",
+"USD/CAD":"FX:USDCAD",
+"EUR/GBP":"FX:EURGBP",
+"EUR/JPY":"FX:EURJPY",
+"GBP/JPY":"FX:GBPJPY"
 },
-
-metals:{
- "Gold":"OANDA:XAUUSD",
- "Silver":"OANDA:XAGUSD",
- "Platinum":"OANDA:XPTUSD",
- "Palladium":"OANDA:XPDUSD"
+Metals:{
+"XAU/USD":"OANDA:XAUUSD",
+"XAG/USD":"OANDA:XAGUSD"
 },
-
-crypto:{
- "Bitcoin":"BINANCE:BTCUSDT",
- "Ethereum":"BINANCE:ETHUSDT",
- "BNB":"BINANCE:BNBUSDT",
- "XRP":"BINANCE:XRPUSDT",
- "Solana":"BINANCE:SOLUSDT",
- "Dogecoin":"BINANCE:DOGEUSDT",
- "Cardano":"BINANCE:ADAUSDT",
- "Litecoin":"BINANCE:LTCUSDT",
- "TRON":"BINANCE:TRXUSDT"
+Crypto:{
+"BTC/USD":"BINANCE:BTCUSDT",
+"ETH/USD":"BINANCE:ETHUSDT",
+"BNB/USD":"BINANCE:BNBUSDT",
+"XRP/USD":"BINANCE:XRPUSDT",
+"SOL/USD":"BINANCE:SOLUSDT",
+"DOGE/USD":"BINANCE:DOGEUSDT",
+"LTC/USD":"BINANCE:LTCUSDT"
 },
-
-indices:{
- "US 30":"CAPITALCOM:US30",
- "NASDAQ 100":"NASDAQ:NDX",
- "S&P 500":"SP:SPX",
- "Germany 40":"XETR:DAX",
- "UK 100":"TVC:UKX",
- "Japan 225":"TVC:NI225"
+Indices:{
+"US30":"CAPITALCOM:US30",
+"NASDAQ 100":"NASDAQ:NDX",
+"S&P 500":"AMEX:SPY",
+"GER40":"CAPITALCOM:DE40",
+"UK100":"CAPITALCOM:UK100"
 },
-
-otc:{
- "EUR/USD OTC":null,
- "GBP/USD OTC":null,
- "USD/JPY OTC":null,
- "AUD/USD OTC":null,
- "USD/CAD OTC":null,
- "Gold OTC":null
+"Quotex OTC":{
+"EUR/USD OTC":null,
+"GBP/USD OTC":null,
+"USD/JPY OTC":null,
+"Gold OTC":null
 }
-
 };
 
-function showPage(id,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- button.classList.add("active");
+function showPage(p){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(p).classList.add("active");
+ document.getElementById("qxTab").classList.toggle("active",p==="qx");
+ document.getElementById("tvTab").classList.toggle("active",p==="tv");
 }
 
-function updatePairs(type){
- const category=document.getElementById(type+"Category").value;
- const pairSelect=document.getElementById(type+"Pair");
- pairSelect.innerHTML="";
-
- Object.keys(markets[category]).forEach(name=>{
-  const option=document.createElement("option");
-  option.value=name;
-  option.textContent=name;
-  pairSelect.appendChild(option);
+function updatePairs(page){
+ const cat=document.getElementById(page+"Category").value;
+ const pair=document.getElementById(page+"Pair");
+ pair.innerHTML="";
+ Object.keys(markets[cat]).forEach(name=>{
+  let op=document.createElement("option");
+  op.value=name;op.textContent=name;pair.appendChild(op);
  });
-
- loadChart(type);
+ loadChart(page);
 }
 
-function getSymbol(type){
- const category=document.getElementById(type+"Category").value;
- const pair=document.getElementById(type+"Pair").value;
- return markets[category][pair];
-}
-
-function loadChart(type){
- const symbol=getSymbol(type);
- const box=document.getElementById(type+"Chart");
- const interval=document.getElementById(type+"ChartTime").value;
-
- if(!symbol){
-  box.innerHTML='<div style="padding:35px;text-align:center;color:#f5c451">OTC LIVE DATA NOT CONNECTED<br><br>No fake chart available.</div>';
-  return;
- }
-
- const src="https://s.tradingview.com/widgetembed/?"+
- "symbol="+encodeURIComponent(symbol)+
- "&interval="+encodeURIComponent(interval)+
- "&theme=dark"+
- "&style=1"+
- "&locale=en"+
- "&toolbarbg=10151e"+
- "&hide_top_toolbar=false"+
- "&hide_side_toolbar=false"+
- "&allow_symbol_change=true"+
- "&save_image=false"+
- "&withdateranges=true";
+function loadChart(page){
+ const cat=document.getElementById(page+"Category").value;
+ const pair=document.getElementById(page+"Pair").value;
+ const symbol=markets[cat][pair];
+ const interval=document.getElementById(page+"Time").value;
+ const box=document.getElementById(page+"Chart");
 
  box.innerHTML="";
- const iframe=document.createElement("iframe");
- iframe.src=src;
- iframe.title="TradingView Market Chart";
- iframe.allowFullscreen=true;
- box.appendChild(iframe);
-}
 
-function toggleCustom(type){
- const value=document.getElementById(type+"Duration").value;
- document.getElementById(type+"CustomBox").style.display=
- value==="custom"?"block":"none";
-}
-
-function startAnalysis(){
- const duration=document.getElementById("qxDuration").value;
- const custom=document.getElementById("qxCustom").value;
- const status=document.getElementById("qxStatus");
-
- if(duration==="custom" && (!custom || Number(custom)<1)){
-  status.textContent="PLEASE ENTER A VALID CUSTOM DURATION.";
+ if(!symbol){
+  box.innerHTML="<div style='padding:25px;color:#f5c451'>OTC chart data is not connected. No fake OTC chart will be shown.</div>";
   return;
  }
 
- status.innerHTML=
- "ANALYSIS ENGINE NOT CONNECTED.<br>"+
- "A verified live market-data API and analysis backend are required.<br>"+
- "No UP/DOWN signal has been generated.";
+ if(typeof TradingView==="undefined"){
+  box.innerHTML="<p style='padding:20px'>TradingView chart could not load. Check internet.</p>";
+  return;
+ }
+
+ new TradingView.widget({
+  autosize:true,
+  symbol:symbol,
+  interval:interval,
+  timezone:"Asia/Karachi",
+  theme:"dark",
+  style:"1",
+  locale:"en",
+  enable_publishing:false,
+  hide_top_toolbar:false,
+  hide_legend:false,
+  save_image:false,
+  container_id:page+"Chart"
+ });
 }
 
-updatePairs("qx");
-updatePairs("tv");
+async function analyze(page){
+ const category=document.getElementById(page+"Category").value;
+ const symbol=document.getElementById(page+"Pair").value;
+ const duration=document.getElementById(page+"Duration").value;
+ const chartTime=document.getElementById(page+"Time").value;
+ const output=document.getElementById(page+"Result");
 
+ if(!symbol){
+  output.textContent="Please select a trading pair.";
+  return;
+ }
+
+ if(category==="Quotex OTC"){
+  output.textContent="OTC data is not connected. Analysis cannot be verified.";
+  return;
+ }
+
+ let intervalMap={
+ "1":"1min","5":"5min","15":"15min",
+ "30":"30min","60":"1h","240":"4h","D":"1day"
+ };
+
+ const interval=intervalMap[chartTime];
+
+ output.textContent="Connecting to SD BALOCH AI ENGINE... Please wait.";
+
+ try{
+  const url=WORKER+"/analyze?symbol="+encodeURIComponent(symbol)+
+  "&interval="+encodeURIComponent(interval);
+
+  const response=await fetch(url);
+  if(!response.ok) throw new Error("Worker returned HTTP "+response.status);
+
+  const data=await response.json();
+
+  output.innerHTML=
+  "<b>BOT:</b> "+(data.bot||"SD BALOCH QX BOT")+"<br>"+
+  "<b>Status:</b> "+(data.status||"")+"<br>"+
+  "<b>Source:</b> "+(data.source||"")+"<br>"+
+  "<b>Pair:</b> "+(data.symbol||symbol)+"<br>"+
+  "<b>Interval:</b> "+(data.interval||interval)+"<br>"+
+  "<b>Signal:</b> "+(data.analysis?.signal||"Not available")+"<br>"+
+  "<b>Checks completed:</b> "+(data.analysis?.checksCompleted??"N/A")+"<br>"+
+  "<b>RSI:</b> "+(data.indicators?.RSI14??"N/A")+"<br>"+
+  "<b>EMA 9:</b> "+(data.indicators?.EMA9??"N/A")+"<br>"+
+  "<b>EMA 21:</b> "+(data.indicators?.EMA21??"N/A")+"<br>"+
+  "<b>EMA 50:</b> "+(data.indicators?.EMA50??"N/A")+"<br>"+
+  "<b>MACD:</b> "+(data.indicators?.MACD??"N/A")+"<br>"+
+  "<b>Note:</b> "+(data.analysis?.note||"");
+
+ }catch(error){
+  output.textContent="CONNECTION ERROR: "+error.message+
+  ". Check Worker endpoint and CORS settings.";
+ }
+}
+
+["qx","tv"].forEach(page=>{
+ document.getElementById(page+"Duration").addEventListener("change",e=>{
+  document.getElementById(page+"Custom").style.display=
+  e.target.value==="custom"?"block":"none";
+ });
+ document.getElementById(page+"Time").addEventListener("change",()=>{
+  loadChart(page);
+ });
+ updatePairs(page);
+});
 </script>
 
 </body>
