@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a0f">
 <title>SD BALOCH QX BOT</title>
 <script src="https://s3.tradingview.com/tv.js"></script>
 
@@ -10,462 +11,206 @@
 *{box-sizing:border-box}
 
 body{
- margin:0;
- padding:14px;
- background:radial-gradient(circle at top,#1b1b22 0%,#080a0f 48%,#050609 100%);
- color:#eee;
- font-family:Arial,sans-serif;
+ margin:0;padding:14px;
+ background:radial-gradient(circle at top,#25202b 0%,#080a0f 48%,#050609 100%);
+ color:#eee;font-family:Arial,sans-serif;
 }
 
-/* BRAND LOGO */
-
-.brand{
- text-align:center;
- margin:22px 0 15px;
-}
+.brand{text-align:center;margin:22px 0 15px}
 
 .brand-logo{
- width:88px;
- height:88px;
- margin:auto;
- display:flex;
- align-items:center;
- justify-content:center;
- border-radius:23px;
- background:linear-gradient(145deg,#343434,#090909,#292929);
- border:2px solid #d6a638;
- box-shadow:
- 0 0 12px #d6a63899,
- 0 0 28px #bd841d44,
- inset 0 0 15px #f5c45133,
- 0 8px 15px #000;
- transform:perspective(400px) rotateX(5deg);
+ width:100px;height:100px;margin:auto;
+ display:flex;align-items:center;justify-content:center;
+ border-radius:28px;
+ background:linear-gradient(145deg,#55504a,#151515 45%,#050505);
+ border:2px solid #f5c451;
+ box-shadow:0 0 15px #f5c45188,0 0 38px #bd841d55,
+ inset 0 0 20px #f5c45144,0 10px 22px #000;
+ transform:perspective(500px) rotateX(8deg);
+ position:relative;
 }
-
+.brand-logo:after{
+ content:"";position:absolute;inset:5px;
+ border:1px solid #f5c45166;border-radius:22px;
+}
 .logo-s,.logo-d{
- font-size:42px;
- font-weight:900;
- font-style:italic;
- text-shadow:2px 3px 3px #000,0 0 10px #f5c45166;
+ font-size:48px;font-weight:1000;font-style:italic;
+ text-shadow:3px 4px 4px #000,0 0 14px #f5c45188;
 }
-
 .logo-s{color:#f5c451}
-.logo-d{color:#fff;margin-left:-5px}
+.logo-d{color:#fff;margin-left:-7px}
 
 .brand-name{
- margin-top:12px;
- font-size:25px;
- font-weight:900;
- letter-spacing:3px;
- color:#f5c451;
- text-shadow:0 0 15px #d6a63888;
+ margin-top:14px;font-size:27px;font-weight:900;
+ letter-spacing:4px;color:#f5c451;
+ text-shadow:0 0 15px #d6a63888,2px 3px 2px #000;
 }
-
-.brand-subtitle{
- color:#aaa;
- font-size:10px;
- letter-spacing:4px;
- margin-top:5px;
-}
-
+.brand-subtitle{color:#aaa;font-size:10px;letter-spacing:4px;margin-top:6px}
 .brand-line{
- width:120px;
- height:2px;
- margin:12px auto;
+ width:150px;height:2px;margin:13px auto;
  background:linear-gradient(90deg,transparent,#f5c451,transparent);
 }
 
-/* RGB BLINKING DOTS */
+.dots{display:flex;justify-content:center;gap:13px;margin:17px 0 24px}
+.dot{width:11px;height:11px;border-radius:50%;animation:blink 1s infinite alternate}
+.dot.green{background:#00ff80;box-shadow:0 0 8px #00ff80,0 0 18px #00ff80}
+.dot.red{background:#ff3030;box-shadow:0 0 8px #ff3030,0 0 18px #ff3030;animation-delay:.3s}
+.dot.blue{background:#168cff;box-shadow:0 0 8px #168cff,0 0 18px #168cff;animation-delay:.6s}
+@keyframes blink{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
 
-.dots{
- display:flex;
- justify-content:center;
- gap:13px;
- margin:17px 0 24px;
-}
-
-.dot{
- width:11px;
- height:11px;
- border-radius:50%;
- animation:blink 1s infinite alternate;
-}
-
-.dot.green{
- background:#00ff80;
- box-shadow:0 0 8px #00ff80,0 0 18px #00ff80;
-}
-
-.dot.red{
- background:#ff3030;
- box-shadow:0 0 8px #ff3030,0 0 18px #ff3030;
- animation-delay:.3s;
-}
-
-.dot.blue{
- background:#168cff;
- box-shadow:0 0 8px #168cff,0 0 18px #168cff;
- animation-delay:.6s;
-}
-
-@keyframes blink{
- from{opacity:.25;transform:scale(.7)}
- to{opacity:1;transform:scale(1.3)}
-}
-
-/* TABS */
-
-.tabs{
- display:flex;
- justify-content:center;
- gap:10px;
- margin-bottom:22px;
-}
-
+.tabs{display:flex;justify-content:center;gap:10px;margin-bottom:22px}
 button,select,input{
- border:1px solid #8c6b28;
- border-radius:12px;
- padding:14px;
- background:#10131d;
- color:white;
- font-size:15px;
+ border:1px solid #8c6b28;border-radius:12px;padding:14px;
+ background:#10131d;color:white;font-size:15px;
 }
-
 button{cursor:pointer}
-
-.tabs button{
- color:#f5c451;
- flex:1;
- max-width:180px;
-}
-
+.tabs button{color:#f5c451;flex:1;max-width:180px}
 button.active,.analyze{
  background:linear-gradient(120deg,#f8d779,#bd841d,#f5c451);
- color:#080808;
- font-weight:bold;
+ color:#080808;font-weight:bold;
 }
-
-/* CARDS */
 
 .card{
- background:linear-gradient(145deg,#1b1e29,#10131d);
- border:1px solid #806329;
- border-radius:20px;
- padding:18px;
- margin-bottom:20px;
- box-shadow:0 5px 22px #0008,inset 0 0 15px #ffffff05;
+ background:linear-gradient(145deg,#202432,#10131d);
+ border:1px solid #806329;border-radius:20px;
+ padding:18px;margin-bottom:20px;
+ box-shadow:0 7px 25px #0009,inset 0 0 18px #ffffff08;
 }
-
 h2,h3{color:#f5c451}
-
-h2{
- font-size:19px;
- border-bottom:1px solid #80632955;
- padding-bottom:10px;
-}
-
-label{
- display:block;
- margin:17px 0 8px;
- color:#c9b98f;
- font-size:14px;
-}
-
-select,input{
- width:100%;
- margin-bottom:5px;
- outline:none;
-}
-
-select:focus,input:focus{
- border-color:#f5c451;
- box-shadow:0 0 10px #f5c45155;
-}
+h2{font-size:19px;border-bottom:1px solid #80632955;padding-bottom:10px}
+label{display:block;margin:17px 0 8px;color:#c9b98f;font-size:14px}
+select,input{width:100%;margin-bottom:5px;outline:none}
+select:focus,input:focus{border-color:#f5c451;box-shadow:0 0 10px #f5c45155}
 
 .chart{
- width:100%;
- height:430px;
- border:1px solid #806329;
- border-radius:14px;
- overflow:hidden;
- background:#000;
+ width:100%;height:430px;border:1px solid #806329;
+ border-radius:14px;overflow:hidden;background:#000;
 }
-
-/* ANALYZE BUTTON */
 
 .analyze{
- position:relative;
- overflow:hidden;
- width:100%;
- padding:19px;
- margin-top:15px;
- font-size:16px;
- letter-spacing:1px;
- border:1px solid #ffe39a;
+ position:relative;overflow:hidden;width:100%;
+ padding:19px;margin-top:15px;font-size:16px;
+ letter-spacing:1px;border:1px solid #ffe39a;
  box-shadow:0 0 15px #bd841d66,0 5px 15px #000;
 }
-
 .analyze:before{
- content:"";
- position:absolute;
- top:0;
- left:-100%;
- width:60%;
- height:100%;
+ content:"";position:absolute;top:0;left:-100%;
+ width:60%;height:100%;
  background:linear-gradient(90deg,transparent,#ffffff99,transparent);
- transform:skewX(-25deg);
- animation:shine 2.5s infinite;
+ transform:skewX(-25deg);animation:shine 2.5s infinite;
 }
-
-@keyframes shine{
- to{left:150%}
-}
-
-.analyze:disabled{
- opacity:.7;
- cursor:wait;
-}
-
-/* RESULT */
+@keyframes shine{to{left:150%}}
+.analyze:disabled{opacity:.65;cursor:wait}
 
 .result{
- border:1px solid #a17a35;
- padding:16px;
- margin-top:20px;
- border-radius:16px;
- color:#f5c451;
- line-height:1.7;
+ border:1px solid #a17a35;padding:16px;margin-top:20px;
+ border-radius:16px;color:#f5c451;line-height:1.7;
  overflow-wrap:anywhere;
- background:linear-gradient(145deg,#10141e,#080a0f);
- box-shadow:inset 0 0 15px #000;
+ background:linear-gradient(145deg,#151a26,#080a0f);
+ box-shadow:inset 0 0 15px #000,0 5px 18px #0007;
 }
-
-.note{
- color:#aaa;
- font-size:12px;
- line-height:1.6;
-}
-
+.note{color:#aaa;font-size:12px;line-height:1.6}
 .page{display:none}
 .page.active{display:block}
 
-/* SIGNAL PANEL */
-
 .signal{
- padding:20px 12px;
- margin:15px 0;
- text-align:center;
- border-radius:16px;
- background:linear-gradient(145deg,#191e29,#090c12);
- border:1px solid #806329;
- box-shadow:0 0 18px #000;
+ padding:22px 12px;margin:15px 0;text-align:center;
+ border-radius:18px;background:linear-gradient(145deg,#202634,#090c12);
+ border:1px solid #806329;box-shadow:0 0 22px #000;
 }
+.signal-title{font-size:27px;font-weight:900;letter-spacing:3px}
+.upSignal{color:#20e99a;text-shadow:0 0 15px #20e99a99;border-color:#20e99a88}
+.downSignal{color:#ff5656;text-shadow:0 0 15px #ff565699;border-color:#ff565688}
+.waitSignal{color:#f5c451;text-shadow:0 0 12px #f5c45166}
 
-.signal-title{
- font-size:23px;
- font-weight:900;
- letter-spacing:2px;
-}
-
-.upSignal{
- color:#20e99a;
- text-shadow:0 0 12px #20e99a99;
- border-color:#20e99a88;
-}
-
-.downSignal{
- color:#ff5656;
- text-shadow:0 0 12px #ff565699;
- border-color:#ff565688;
-}
-
-.waitSignal{
- color:#f5c451;
-}
-
-/* CSS 3D ARROW - NO EMOJI */
-
-.arrow-stage{
- height:105px;
- display:flex;
- align-items:center;
- justify-content:center;
- perspective:500px;
-}
-
+.arrow-stage{height:85px;display:flex;align-items:center;justify-content:center}
 .arrow3d{
- position:relative;
- width:34px;
- height:48px;
+ position:relative;width:34px;height:48px;
  animation:arrowFloat 1.1s infinite alternate ease-in-out;
  filter:drop-shadow(0 8px 5px #000);
 }
-
 .arrow3d:before{
- content:"";
- position:absolute;
- left:10px;
- top:0;
- width:14px;
- height:43px;
- border-radius:4px;
- background:linear-gradient(90deg,#078e56,#20ff9b,#087344);
- box-shadow:inset -4px 0 5px #004a2b;
+ content:"";position:absolute;left:10px;top:0;width:14px;height:43px;
+ border-radius:4px;background:linear-gradient(90deg,#078e56,#20ff9b,#087344);
 }
-
 .arrow3d:after{
- content:"";
- position:absolute;
- top:0;
- left:0;
- width:0;
- height:0;
- border-left:17px solid transparent;
- border-right:17px solid transparent;
+ content:"";position:absolute;top:0;left:0;width:0;height:0;
+ border-left:17px solid transparent;border-right:17px solid transparent;
  border-bottom:23px solid #20e99a;
- filter:drop-shadow(0 3px 2px #003d28);
 }
+.arrow3d.down{transform:rotate(180deg)}
+.arrow3d.down:before{background:linear-gradient(90deg,#9c1515,#ff5555,#8b1010)}
+.arrow3d.down:after{border-bottom-color:#ff5656}
+@keyframes arrowFloat{from{translate:0 5px}to{translate:0 -7px}}
 
-.arrow3d.down{
- transform:rotate(180deg);
-}
-
-.arrow3d.down:before{
- background:linear-gradient(90deg,#9c1515,#ff5555,#8b1010);
- box-shadow:inset -4px 0 5px #530000;
-}
-
-.arrow3d.down:after{
- border-bottom-color:#ff5656;
-}
-
-@keyframes arrowFloat{
- from{translate:0 5px}
- to{translate:0 -7px}
-}
-
-/* RESULT DATA CARDS */
-
-.data-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:9px;
- margin:12px 0;
-}
-
+.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
 .data-box{
- background:linear-gradient(145deg,#1a202b,#0b0e15);
- border:1px solid #604a24;
- border-radius:12px;
- padding:12px;
- min-width:0;
- box-shadow:0 4px 10px #0005;
+ background:linear-gradient(145deg,#202735,#0b0e15);
+ border:1px solid #604a24;border-radius:13px;padding:13px;
+ min-width:0;box-shadow:0 4px 12px #0005;
 }
-
-.data-label{
- color:#aaa;
- font-size:11px;
- margin-bottom:5px;
-}
-
-.data-value{
- color:#f5c451;
- font-size:15px;
- font-weight:bold;
- overflow-wrap:anywhere;
-}
-
+.data-label{color:#aaa;font-size:11px;margin-bottom:5px;letter-spacing:.5px}
+.data-value{color:#f5c451;font-size:15px;font-weight:bold;overflow-wrap:anywhere}
 .trend-bullish{color:#20e99a}
 .trend-bearish{color:#ff5656}
 .trend-neutral{color:#f5c451}
 
 .check{
- background:linear-gradient(110deg,#151a25,#0b0e15);
- padding:11px;
- margin:7px 0;
- border-radius:9px;
- border-left:3px solid #a17a35;
- color:#ddd;
- font-size:13px;
+ background:linear-gradient(110deg,#191f2b,#0b0e15);
+ padding:11px;margin:7px 0;border-radius:9px;
+ border-left:3px solid #a17a35;color:#ddd;font-size:13px;
 }
-
 .check.good{border-left-color:#20e99a}
 .check.bad{border-left-color:#ff5656}
-
 .check strong{color:#f5c451}
 
-.summary-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:8px;
- margin:12px 0;
-}
-
-.summary-box{
- text-align:center;
- padding:13px 5px;
- background:#111722;
- border:1px solid #59451e;
- border-radius:12px;
-}
-
-.summary-number{
- font-size:22px;
- font-weight:bold;
-}
-
-.summary-label{
- font-size:10px;
- color:#aaa;
- margin-top:5px;
-}
-
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.summary-box{text-align:center;padding:13px 5px;background:#111722;border:1px solid #59451e;border-radius:12px}
+.summary-number{font-size:22px;font-weight:bold}
+.summary-label{font-size:10px;color:#aaa;margin-top:5px}
 .green-text{color:#20e99a}
 .red-text{color:#ff5656}
 .gold-text{color:#f5c451}
 
-/* LOADING */
-
-.loading{
- text-align:center;
- padding:22px;
- color:#f5c451;
-}
-
-.loadingDots span{
- display:inline-block;
- font-size:24px;
- animation:loadDot .8s infinite alternate;
-}
-
+.loading{text-align:center;padding:22px;color:#f5c451}
+.loadingDots span{display:inline-block;font-size:24px;animation:loadDot .8s infinite alternate}
 .loadingDots span:nth-child(2){animation-delay:.2s}
 .loadingDots span:nth-child(3){animation-delay:.4s}
+@keyframes loadDot{from{opacity:.2;transform:translateY(0)}to{opacity:1;transform:translateY(-7px)}}
 
-@keyframes loadDot{
- from{opacity:.2;transform:translateY(0)}
- to{opacity:1;transform:translateY(-7px)}
+.scan-ring{
+ width:54px;height:54px;margin:12px auto;
+ border:3px solid #51401e;border-top-color:#f5c451;
+ border-radius:50%;animation:spin 1s linear infinite;
+ box-shadow:0 0 14px #f5c45144;
 }
+@keyframes spin{to{transform:rotate(360deg)}}
 
-pre{
- white-space:pre-wrap;
- word-break:break-word;
- background:#080a0f;
- color:#a9e6a9;
- padding:12px;
- border-radius:10px;
- font-size:11px;
- overflow-wrap:anywhere;
-}
-
+pre{white-space:pre-wrap;word-break:break-word;background:#080a0f;color:#a9e6a9;padding:12px;border-radius:10px;font-size:11px;overflow-wrap:anywhere}
 details{margin-top:15px}
 summary{color:#f5c451;cursor:pointer}
+.footer{text-align:center;color:#777;font-size:11px;padding:20px 5px;letter-spacing:1px}
 
-.footer{
- text-align:center;
- color:#777;
- font-size:11px;
- padding:20px 5px;
- letter-spacing:1px;
+/* FLOATING WHATSAPP CONTACT BUTTON */
+.whatsapp-float{
+ position:fixed;right:15px;bottom:18px;z-index:9999;
+ display:flex;align-items:center;gap:9px;
+ padding:11px 16px;border-radius:50px;
+ color:#fff;text-decoration:none;font-weight:bold;font-size:13px;
+ background:linear-gradient(145deg,#25d366,#087e40);
+ border:1px solid #80ffad;
+ box-shadow:0 5px 22px #00d45b66,0 4px 12px #000;
+ animation:waPulse 2s infinite;
+}
+.whatsapp-icon{
+ width:29px;height:29px;border-radius:50%;
+ background:#fff;color:#159b50;
+ display:flex;align-items:center;justify-content:center;
+ font-size:20px;font-weight:bold;
+}
+@keyframes waPulse{
+ 0%,100%{box-shadow:0 5px 22px #00d45b66,0 4px 12px #000}
+ 50%{box-shadow:0 5px 30px #00ff7777,0 4px 12px #000}
 }
 
 @media(max-width:480px){
@@ -476,18 +221,16 @@ summary{color:#f5c451;cursor:pointer}
  button,select,input{font-size:14px}
  .data-grid{gap:7px}
  .data-value{font-size:13px}
+ .whatsapp-float{right:12px;bottom:13px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- SD BALOCH LOGO -->
-
 <div class="brand">
  <div class="brand-logo">
-  <span class="logo-s">S</span>
-  <span class="logo-d">D</span>
+  <span class="logo-s">S</span><span class="logo-d">D</span>
  </div>
  <div class="brand-name">SD BALOCH</div>
  <div class="brand-subtitle">QX INTELLIGENCE BOT</div>
@@ -505,20 +248,14 @@ summary{color:#f5c451;cursor:pointer}
  <button id="tvTab" onclick="showPage('tv')">TRADINGVIEW</button>
 </div>
 
-<!-- QX PAGE -->
-
 <div id="qx" class="page active">
-
  <div class="card">
   <h2>QX Market Dashboard</h2>
 
   <label>Market Category</label>
   <select id="qxCategory" onchange="updatePairs('qx')">
-   <option>Forex</option>
-   <option>Metals</option>
-   <option>Crypto</option>
-   <option>Indices</option>
-   <option>Quotex OTC</option>
+   <option>Forex</option><option>Metals</option><option>Crypto</option>
+   <option>Indices</option><option>Quotex OTC</option>
   </select>
 
   <label>Select Trading Pair</label>
@@ -526,31 +263,21 @@ summary{color:#f5c451;cursor:pointer}
 
   <label>Chart Timeframe</label>
   <select id="qxTime">
-   <option value="1">1 Minute</option>
-   <option value="5">5 Minutes</option>
-   <option value="15">15 Minutes</option>
-   <option value="30">30 Minutes</option>
-   <option value="60">1 Hour</option>
-   <option value="240">4 Hours</option>
+   <option value="1">1 Minute</option><option value="5">5 Minutes</option>
+   <option value="15">15 Minutes</option><option value="30">30 Minutes</option>
+   <option value="60">1 Hour</option><option value="240">4 Hours</option>
    <option value="D">1 Day</option>
   </select>
 
   <label>Trade Duration</label>
   <select id="qxDuration">
-   <option value="60">1 Minute</option>
-   <option value="90">1.5 Minutes</option>
-   <option value="120">2 Minutes</option>
-   <option value="180">3 Minutes</option>
-   <option value="300">5 Minutes</option>
-   <option value="600">10 Minutes</option>
-   <option value="900">15 Minutes</option>
-   <option value="1800">30 Minutes</option>
-   <option value="3600">1 Hour</option>
-   <option value="custom">Custom</option>
+   <option value="60">1 Minute</option><option value="90">1.5 Minutes</option>
+   <option value="120">2 Minutes</option><option value="180">3 Minutes</option>
+   <option value="300">5 Minutes</option><option value="600">10 Minutes</option>
+   <option value="900">15 Minutes</option><option value="1800">30 Minutes</option>
+   <option value="3600">1 Hour</option><option value="custom">Custom</option>
   </select>
-
-  <input id="qxCustom" type="number" min="1"
-   placeholder="Custom duration in seconds" style="display:none">
+  <input id="qxCustom" type="number" min="1" placeholder="Custom duration in seconds" style="display:none">
  </div>
 
  <div class="card">
@@ -561,30 +288,19 @@ summary{color:#f5c451;cursor:pointer}
 
  <div class="card">
   <h2>QX Market Analysis</h2>
-  <button class="analyze" id="qxAnalyze" onclick="analyze('qx')">
-   ✦ START MARKET ANALYSIS ✦
-  </button>
-  <div id="qxResult" class="result">
-   Ready. Select a pair and start analysis.
-  </div>
+  <button class="analyze" id="qxAnalyze" onclick="analyze('qx')">✦ START MARKET ANALYSIS ✦</button>
+  <div id="qxResult" class="result">Ready. Select a pair and start analysis.</div>
  </div>
-
 </div>
 
-<!-- TRADINGVIEW PAGE -->
-
 <div id="tv" class="page">
-
  <div class="card">
   <h2>TradingView Dashboard</h2>
 
   <label>Market Category</label>
   <select id="tvCategory" onchange="updatePairs('tv')">
-   <option>Forex</option>
-   <option>Metals</option>
-   <option>Crypto</option>
-   <option>Indices</option>
-   <option>Quotex OTC</option>
+   <option>Forex</option><option>Metals</option><option>Crypto</option>
+   <option>Indices</option><option>Quotex OTC</option>
   </select>
 
   <label>Select Trading Pair</label>
@@ -592,31 +308,21 @@ summary{color:#f5c451;cursor:pointer}
 
   <label>Chart Timeframe</label>
   <select id="tvTime">
-   <option value="1">1 Minute</option>
-   <option value="5">5 Minutes</option>
-   <option value="15">15 Minutes</option>
-   <option value="30">30 Minutes</option>
-   <option value="60">1 Hour</option>
-   <option value="240">4 Hours</option>
+   <option value="1">1 Minute</option><option value="5">5 Minutes</option>
+   <option value="15">15 Minutes</option><option value="30">30 Minutes</option>
+   <option value="60">1 Hour</option><option value="240">4 Hours</option>
    <option value="D">1 Day</option>
   </select>
 
   <label>Trade Duration</label>
   <select id="tvDuration">
-   <option value="60">1 Minute</option>
-   <option value="90">1.5 Minutes</option>
-   <option value="120">2 Minutes</option>
-   <option value="180">3 Minutes</option>
-   <option value="300">5 Minutes</option>
-   <option value="600">10 Minutes</option>
-   <option value="900">15 Minutes</option>
-   <option value="1800">30 Minutes</option>
-   <option value="3600">1 Hour</option>
-   <option value="custom">Custom</option>
+   <option value="60">1 Minute</option><option value="90">1.5 Minutes</option>
+   <option value="120">2 Minutes</option><option value="180">3 Minutes</option>
+   <option value="300">5 Minutes</option><option value="600">10 Minutes</option>
+   <option value="900">15 Minutes</option><option value="1800">30 Minutes</option>
+   <option value="3600">1 Hour</option><option value="custom">Custom</option>
   </select>
-
-  <input id="tvCustom" type="number" min="1"
-   placeholder="Custom duration in seconds" style="display:none">
+  <input id="tvCustom" type="number" min="1" placeholder="Custom duration in seconds" style="display:none">
  </div>
 
  <div class="card">
@@ -626,612 +332,321 @@ summary{color:#f5c451;cursor:pointer}
 
  <div class="card">
   <h2>TradingView Market Analysis</h2>
-  <button class="analyze" id="tvAnalyze" onclick="analyze('tv')">
-   ✦ START MARKET ANALYSIS ✦
-  </button>
-  <div id="tvResult" class="result">
-   Ready. Select a pair and start analysis.
-  </div>
+  <button class="analyze" id="tvAnalyze" onclick="analyze('tv')">✦ START MARKET ANALYSIS ✦</button>
+  <div id="tvResult" class="result">Ready. Select a pair and start analysis.</div>
  </div>
-
 </div>
 
-<div class="footer">
- SD BALOCH QX BOT · SMART DECISION ENGINE
-</div>
+<div class="footer">SD BALOCH QX BOT · SMART DECISION ENGINE</div>
+
+<a class="whatsapp-float"
+ href="https://wa.me/79991998622?text=Hello%20SD%20BALOCH%2C%20I%20need%20support%20with%20the%20QX%20BOT."
+ target="_blank" rel="noopener noreferrer">
+ <span class="whatsapp-icon">✆</span>
+ <span>CONTACT US</span>
+</a>
 
 <script>
+const WORKER="https://sd-baloch-ai-engine.saoodalbaloshi999.workers.dev";
+const REQUEST_TIMEOUT=45000;
+const activeRequests={qx:false,tv:false};
 
-const WORKER =
-"https://sd-baloch-ai-engine.saoodalbaloshi999.workers.dev";
-
-const markets = {
-
+const markets={
  Forex:{
-  "EUR/USD":"FX:EURUSD",
-  "GBP/USD":"FX:GBPUSD",
-  "USD/JPY":"FX:USDJPY",
-  "USD/CHF":"FX:USDCHF",
-  "AUD/USD":"FX:AUDUSD",
-  "NZD/USD":"FX:NZDUSD",
-  "USD/CAD":"FX:USDCAD",
-  "EUR/GBP":"FX:EURGBP",
-  "EUR/JPY":"FX:EURJPY",
+  "EUR/USD":"FX:EURUSD","GBP/USD":"FX:GBPUSD","USD/JPY":"FX:USDJPY",
+  "USD/CHF":"FX:USDCHF","AUD/USD":"FX:AUDUSD","NZD/USD":"FX:NZDUSD",
+  "USD/CAD":"FX:USDCAD","EUR/GBP":"FX:EURGBP","EUR/JPY":"FX:EURJPY",
   "GBP/JPY":"FX:GBPJPY"
  },
-
- Metals:{
-  "XAU/USD":"OANDA:XAUUSD",
-  "XAG/USD":"OANDA:XAGUSD"
- },
-
+ Metals:{"XAU/USD":"OANDA:XAUUSD","XAG/USD":"OANDA:XAGUSD"},
  Crypto:{
-  "BTC/USD":"BINANCE:BTCUSDT",
-  "ETH/USD":"BINANCE:ETHUSDT",
-  "BNB/USD":"BINANCE:BNBUSDT",
-  "XRP/USD":"BINANCE:XRPUSDT",
-  "SOL/USD":"BINANCE:SOLUSDT",
-  "DOGE/USD":"BINANCE:DOGEUSDT",
+  "BTC/USD":"BINANCE:BTCUSDT","ETH/USD":"BINANCE:ETHUSDT",
+  "BNB/USD":"BINANCE:BNBUSDT","XRP/USD":"BINANCE:XRPUSDT",
+  "SOL/USD":"BINANCE:SOLUSDT","DOGE/USD":"BINANCE:DOGEUSDT",
   "LTC/USD":"BINANCE:LTCUSDT"
  },
-
  Indices:{
-  "US30":"CAPITALCOM:US30",
-  "NASDAQ 100":"NASDAQ:NDX",
-  "S&P 500":"AMEX:SPY",
-  "GER40":"CAPITALCOM:DE40",
+  "US30":"CAPITALCOM:US30","NASDAQ 100":"NASDAQ:NDX",
+  "S&P 500":"AMEX:SPY","GER40":"CAPITALCOM:DE40",
   "UK100":"CAPITALCOM:UK100"
  },
-
  "Quotex OTC":{
-  "EUR/USD OTC":null,
-  "GBP/USD OTC":null,
-  "USD/JPY OTC":null,
-  "Gold OTC":null
+  "EUR/USD OTC":null,"GBP/USD OTC":null,
+  "USD/JPY OTC":null,"Gold OTC":null
  }
-
 };
 
 function showPage(page){
-
- document.querySelectorAll(".page").forEach(x=>{
-  x.classList.remove("active");
- });
-
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById(page).classList.add("active");
-
- document.getElementById("qxTab")
- .classList.toggle("active",page==="qx");
-
- document.getElementById("tvTab")
- .classList.toggle("active",page==="tv");
-
+ document.getElementById("qxTab").classList.toggle("active",page==="qx");
+ document.getElementById("tvTab").classList.toggle("active",page==="tv");
  setTimeout(()=>loadChart(page),150);
 }
 
 function updatePairs(page){
-
- const category =
- document.getElementById(page+"Category").value;
-
- const pair =
- document.getElementById(page+"Pair");
-
+ const category=document.getElementById(page+"Category").value;
+ const pair=document.getElementById(page+"Pair");
  pair.innerHTML="";
-
  Object.keys(markets[category]).forEach(name=>{
-
   const option=document.createElement("option");
-  option.value=name;
-  option.textContent=name;
-  pair.appendChild(option);
-
+  option.value=name;option.textContent=name;pair.appendChild(option);
  });
-
  loadChart(page);
 }
 
 function loadChart(page){
-
- const category =
- document.getElementById(page+"Category").value;
-
- const pair =
- document.getElementById(page+"Pair").value;
-
+ const category=document.getElementById(page+"Category").value;
+ const pair=document.getElementById(page+"Pair").value;
  const symbol=markets[category][pair];
-
  const box=document.getElementById(page+"Chart");
-
  box.innerHTML="";
 
  if(!symbol){
-
-  box.innerHTML=
-  "<div style='padding:25px;color:#f5c451'>"+
-  "OTC data is not connected. No fake chart will be shown."+
-  "</div>";
-
+  box.innerHTML="<div style='padding:25px;color:#f5c451'>OTC data is not connected. No fake chart will be shown.</div>";
   return;
  }
-
  if(typeof TradingView==="undefined"){
-
-  box.innerHTML=
-  "<p style='padding:20px'>TradingView chart could not load.</p>";
-
+  box.innerHTML="<p style='padding:20px'>TradingView chart could not load.</p>";
   return;
  }
-
  try{
-
   new TradingView.widget({
-
-   autosize:true,
-   symbol:symbol,
+   autosize:true,symbol:symbol,
    interval:document.getElementById(page+"Time").value,
-   timezone:"Asia/Karachi",
-   theme:"dark",
-   style:"1",
-   locale:"en",
-   enable_publishing:false,
-   hide_top_toolbar:false,
-   hide_legend:false,
-   save_image:false,
-   container_id:page+"Chart"
-
+   timezone:"Asia/Karachi",theme:"dark",style:"1",locale:"en",
+   enable_publishing:false,hide_top_toolbar:false,hide_legend:false,
+   save_image:false,container_id:page+"Chart"
   });
-
  }catch(error){
-
-  box.innerHTML=
-  "<p style='padding:20px;color:#f5c451'>Chart loading error.</p>";
-
+  box.innerHTML="<p style='padding:20px;color:#f5c451'>Chart loading error.</p>";
   console.error(error);
-
  }
 }
 
 function escapeHTML(value){
-
  return String(value)
- .replace(/&/g,"&amp;")
- .replace(/</g,"&lt;")
- .replace(/>/g,"&gt;")
- .replace(/"/g,"&quot;")
+ .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;").replace(/"/g,"&quot;")
  .replace(/'/g,"&#39;");
-
 }
 
 function formatValue(value){
-
- if(value===undefined || value===null || value===""){
-  return "N/A";
- }
-
- if(typeof value==="number"){
-  return Number(value.toPrecision(7)).toString();
- }
-
+ if(value===undefined||value===null||value==="")return "N/A";
+ if(typeof value==="number")return Number(value.toPrecision(7)).toString();
+ if(typeof value==="object")return escapeHTML(JSON.stringify(value));
  return escapeHTML(value);
 }
 
 function trendClass(value){
-
- const v=String(value || "").toUpperCase();
-
- if(v.includes("BULLISH")) return "trend-bullish";
- if(v.includes("BEARISH")) return "trend-bearish";
-
+ const v=String(value||"").toUpperCase();
+ if(v.includes("BULLISH"))return "trend-bullish";
+ if(v.includes("BEARISH"))return "trend-bearish";
  return "trend-neutral";
 }
 
-function showAnalysis(data,symbol,interval,output,page){
-
- console.log("WORKER FULL RESPONSE:",data);
-
- const a=data.analysis || {};
- const indicators=a.indicators || {};
- const checks=a.checks || [];
-
- const signal=String(a.signal || "WAIT").toUpperCase();
+function showAnalysis(data,symbol,interval,output){
+ const a=data.analysis||{};
+ const indicators=a.indicators||{};
+ const checks=a.checks||[];
+ const ai=data.aiAnalysis||{};
+ const signal=String(a.signal||"WAIT").toUpperCase();
 
  let signalClass="waitSignal";
- let arrowClass="";
- let arrowDirection="";
+ let arrowHTML="";
 
  if(signal==="UP"){
   signalClass="upSignal";
-  arrowDirection="up";
-  arrowClass="arrow3d";
+  arrowHTML='<div class="arrow-stage"><div class="arrow3d"></div></div>';
  }
-
  if(signal==="DOWN"){
   signalClass="downSignal";
-  arrowDirection="down";
-  arrowClass="arrow3d down";
+  arrowHTML='<div class="arrow-stage"><div class="arrow3d down"></div></div>';
  }
 
- const trend=a.trend || {};
-
  let html=`
-
  <div class="signal ${signalClass}">
-
-  <div class="${arrowClass} ${arrowDirection}">
-  </div>
-
-  <div class="signal-title">
-   ${escapeHTML(signal)} SIGNAL
-  </div>
-
-  <div style="font-size:11px;margin-top:7px;color:#aaa">
-   ${formatValue(a.signalReason)}
-  </div>
-
+  ${arrowHTML}
+  <div class="signal-title">${escapeHTML(signal)} SIGNAL</div>
+  <div style="font-size:11px;margin-top:7px;color:#aaa">${formatValue(a.signalReason)}</div>
  </div>
+
+ <h3>AI Engine Status</h3>
+ <div class="data-grid">
+  <div class="data-box"><div class="data-label">AI STATUS</div><div class="data-value trend-bullish">${formatValue(data.aiStatus||"N/A")}</div></div>
+  <div class="data-box"><div class="data-label">AI DECISION</div><div class="data-value">${formatValue(ai.decision)}</div></div>
+  <div class="data-box"><div class="data-label">AI STRENGTH</div><div class="data-value">${formatValue(ai.strength)}</div></div>
+  <div class="data-box"><div class="data-label">REVERSAL RISK</div><div class="data-value">${formatValue(ai.reversalRisk)}</div></div>
+ </div>
+ <div class="check"><strong>AI Reason:</strong><br>${formatValue(ai.reason)}</div>
 
  <h3>Market Overview</h3>
-
  <div class="data-grid">
-
-  <div class="data-box">
-   <div class="data-label">TRADING PAIR</div>
-   <div class="data-value">${formatValue(data.symbol || symbol)}</div>
-  </div>
-
-  <div class="data-box">
-   <div class="data-label">TIMEFRAME</div>
-   <div class="data-value">${formatValue(data.interval || interval)}</div>
-  </div>
-
-  <div class="data-box">
-   <div class="data-label">SIGNAL STRENGTH</div>
-   <div class="data-value">${formatValue(a.signalStrength)}</div>
-  </div>
-
-  <div class="data-box">
-   <div class="data-label">DIRECTION SCORE</div>
-   <div class="data-value">${formatValue(a.strengthPercent)}%</div>
-  </div>
-
+  <div class="data-box"><div class="data-label">TRADING PAIR</div><div class="data-value">${formatValue(data.symbol||symbol)}</div></div>
+  <div class="data-box"><div class="data-label">TIMEFRAME</div><div class="data-value">${formatValue(data.interval||interval)}</div></div>
+  <div class="data-box"><div class="data-label">DIRECTION SCORE</div><div class="data-value">${formatValue(a.strengthPercent)}%</div></div>
+  <div class="data-box"><div class="data-label">CANDLES ANALYZED</div><div class="data-value">${formatValue(data.candlesAnalyzed)}</div></div>
  </div>
-
- <div class="check">
-  <strong>Source:</strong> ${formatValue(data.source)}
- </div>
-
- <div class="check">
-  <strong>Worker Version:</strong> ${formatValue(data.version)}
- </div>
+ <div class="check"><strong>Source:</strong> ${formatValue(data.source)}</div>
+ <div class="check"><strong>Worker Version:</strong> ${formatValue(data.version)}</div>
 
  <h3>Market Trend</h3>
-
  <div class="data-grid">
-
-  <div class="data-box">
-   <div class="data-label">LARGE TREND</div>
-   <div class="data-value ${trendClass(trend.largeTrend)}">
-    ${formatValue(trend.largeTrend)}
-   </div>
-  </div>
-
-  <div class="data-box">
-   <div class="data-label">SHORT TREND</div>
-   <div class="data-value ${trendClass(trend.shortTrend)}">
-    ${formatValue(trend.shortTrend)}
-   </div>
-  </div>
-
- </div>
-
- <div class="check">
-  <strong>Trend Conflict:</strong>
-  ${trend.conflict===true?"YES":"NO"}
+  <div class="data-box"><div class="data-label">TREND</div><div class="data-value ${trendClass(a.trend)}">${formatValue(a.trend)}</div></div>
+  <div class="data-box"><div class="data-label">MARKET CONDITION</div><div class="data-value">${formatValue(ai.marketCondition)}</div></div>
  </div>
 
  <h3>Technical Indicators</h3>
-
- <div class="data-grid">
- `;
+ <div class="data-grid">`;
 
  Object.entries(indicators).forEach(([name,value])=>{
-
-  html+=`
-
-   <div class="data-box">
-    <div class="data-label">${formatValue(name)}</div>
-    <div class="data-value">${formatValue(value)}</div>
-   </div>
-
-  `;
-
+  html+=`<div class="data-box"><div class="data-label">${formatValue(name)}</div><div class="data-value">${formatValue(value)}</div></div>`;
  });
 
- html+=`
- </div>
- <h3>Smart Analysis Checks</h3>
- `;
+ html+=`</div><h3>Smart Analysis Checks</h3>`;
 
  if(Array.isArray(checks)){
-
   checks.forEach(item=>{
-
-   const name=item.name || "Check";
-   const result=String(item.result ?? item.status ?? "N/A");
-   const weight=item.weight ?? "";
-
+   const name=item.name||"Check";
+   const result=String(item.result??item.status??"N/A");
    let cls="";
-
-   if(result.toUpperCase().includes("BULLISH")) cls="good";
-   if(result.toUpperCase().includes("BEARISH")) cls="bad";
-
-   html+=`
-
-    <div class="check ${cls}">
-     <strong>${formatValue(name)}</strong><br>
-     Result: ${formatValue(result)}
-     ${weight!==""?"<br>Weight: "+formatValue(weight):""}
-    </div>
-
-   `;
-
+   if(result.toUpperCase()==="UP")cls="good";
+   if(result.toUpperCase()==="DOWN")cls="bad";
+   html+=`<div class="check ${cls}"><strong>${formatValue(name)}</strong><br>Result: ${formatValue(result)}<br><span class="note">${formatValue(item.detail||"")}</span></div>`;
   });
-
- }else{
-
-  Object.entries(checks).forEach(([name,value])=>{
-
-   html+=`
-    <div class="check">
-     <strong>${formatValue(name)}:</strong>
-     ${formatValue(value)}
-    </div>
-   `;
-
-  });
-
  }
 
- const levels=a.marketLevels || {};
- const plan=a.tradePlan || {};
- const summary=a.checkSummary || {};
-
  html+=`
-
- <h3>Market Levels</h3>
-
- <div class="data-grid">
-
-  <div class="data-box">
-   <div class="data-label">SUPPORT</div>
-   <div class="data-value">${formatValue(levels.support)}</div>
-  </div>
-
-  <div class="data-box">
-   <div class="data-label">RESISTANCE</div>
-   <div class="data-value">${formatValue(levels.resistance)}</div>
-  </div>
-
- </div>
-
- <h3>Trade Plan</h3>
-
- <div class="data-grid">
-
-  <div class="data-box">
-   <div class="data-label">ENTRY</div>
-   <div class="data-value">${formatValue(plan.entry)}</div>
-  </div>
-
-  <div class="data-box">
-   <div class="data-label">STOP LOSS</div>
-   <div class="data-value">${formatValue(plan.stopLoss)}</div>
-  </div>
-
-  <div class="data-box">
-   <div class="data-label">TAKE PROFIT</div>
-   <div class="data-value">${formatValue(plan.takeProfit)}</div>
-  </div>
-
-  <div class="data-box">
-   <div class="data-label">CHECKS COMPLETED</div>
-   <div class="data-value">${formatValue(data.checksCompleted)}</div>
-  </div>
-
- </div>
-
  <h3>Check Summary</h3>
-
  <div class="summary-grid">
-
-  <div class="summary-box">
-   <div class="summary-number green-text">${formatValue(summary.bullish ?? 0)}</div>
-   <div class="summary-label">BULLISH</div>
-  </div>
-
-  <div class="summary-box">
-   <div class="summary-number red-text">${formatValue(summary.bearish ?? 0)}</div>
-   <div class="summary-label">BEARISH</div>
-  </div>
-
-  <div class="summary-box">
-   <div class="summary-number gold-text">${formatValue(summary.total ?? 0)}</div>
-   <div class="summary-label">TOTAL SCORED</div>
-  </div>
-
+  <div class="summary-box"><div class="summary-number green-text">${formatValue(a.bullishChecks??0)}</div><div class="summary-label">BULLISH</div></div>
+  <div class="summary-box"><div class="summary-number red-text">${formatValue(a.bearishChecks??0)}</div><div class="summary-label">BEARISH</div></div>
+  <div class="summary-box"><div class="summary-number gold-text">${formatValue(a.totalDirectionalChecks??0)}</div><div class="summary-label">TOTAL</div></div>
  </div>
 
- <h3>Warnings</h3>
+ <div class="check"><strong>Last Completed Candle:</strong> ${formatValue(data.lastCompletedCandle)}</div>
+ <div class="check"><strong>Multi-Timeframe:</strong> ${formatValue(data.multiTimeframe?.status||"N/A")}</div>
+ <p class="note">${formatValue(data.disclaimer||"Analysis is not a guaranteed prediction.")}</p>
+
+ <details><summary>VIEW RAW WORKER RESPONSE</summary><pre>${escapeHTML(JSON.stringify(data,null,2))}</pre></details>
  `;
-
- if(Array.isArray(a.warnings) && a.warnings.length){
-
-  a.warnings.forEach(w=>{
-
-   html+=`
-    <div class="check bad">${formatValue(w)}</div>
-   `;
-
-  });
-
- }else{
-
-  html+=`
-   <div class="check good">No warnings reported by the engine.</div>
-  `;
-
- }
-
- html+=`
-
- <p class="note">
- ${formatValue(data.note || "Technical analysis is not a guaranteed prediction.")}
- </p>
-
- <details>
-  <summary>VIEW RAW WORKER RESPONSE</summary>
-  <pre>${escapeHTML(JSON.stringify(data,null,2))}</pre>
- </details>
-
- `;
-
  output.innerHTML=html;
-
 }
 
 async function analyze(page){
+ if(activeRequests[page])return;
 
- const category =
- document.getElementById(page+"Category").value;
-
- const symbol =
- document.getElementById(page+"Pair").value;
-
- const chartTime =
- document.getElementById(page+"Time").value;
-
- const output =
- document.getElementById(page+"Result");
-
- const button =
- document.getElementById(page+"Analyze");
+ const category=document.getElementById(page+"Category").value;
+ const symbol=document.getElementById(page+"Pair").value;
+ const chartTime=document.getElementById(page+"Time").value;
+ const output=document.getElementById(page+"Result");
+ const button=document.getElementById(page+"Analyze");
 
  if(!symbol){
-
   output.textContent="Please select a trading pair.";
   return;
-
  }
 
  if(category==="Quotex OTC"){
-
-  output.textContent=
-  "OTC data is not connected. Analysis cannot be verified.";
-
+  output.textContent="OTC data is not connected. Analysis cannot be verified.";
   return;
-
  }
 
- const intervalMap={
-
-  "1":"1min",
-  "5":"5min",
-  "15":"15min",
-  "30":"30min",
-  "60":"1h",
-  "240":"4h",
-  "D":"1day"
-
- };
-
+ const intervalMap={"1":"1min","5":"5min","15":"15min","30":"30min","60":"1h","240":"4h","D":"1day"};
  const interval=intervalMap[chartTime];
 
+ activeRequests[page]=true;
  button.disabled=true;
  button.textContent="SCANNING MARKET...";
 
+ let seconds=0;
+ const started=Date.now();
+
  output.innerHTML=`
-
  <div class="loading">
-
   <h3>SD BALOCH AI ENGINE</h3>
-
-  <div class="loadingDots">
-   <span>●</span>
-   <span>●</span>
-   <span>●</span>
-  </div>
-
-  Analyzing market data...<br>
+  <div class="scan-ring"></div>
+  <div class="loadingDots"><span>●</span> <span>●</span> <span>●</span></div>
+  <b>Analyzing market data...</b><br>
   Checking indicators and market structure.
+  <div style="margin-top:15px;font-size:14px">Elapsed: <b id="${page}Elapsed">0s</b></div>
+  <p class="note">Please wait while the AI engine processes market data.</p>
+ </div>`;
 
- </div>
+ const timer=setInterval(()=>{
+  seconds=Math.floor((Date.now()-started)/1000);
+  const el=document.getElementById(page+"Elapsed");
+  if(el)el.textContent=seconds+"s";
+ },1000);
 
- `;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),REQUEST_TIMEOUT);
 
  try{
-
-  const url=WORKER+
-  "/analyze?symbol="+encodeURIComponent(symbol)+
+  const url=WORKER+"/analyze?symbol="+encodeURIComponent(symbol)+
   "&interval="+encodeURIComponent(interval);
 
-  const response=await fetch(url);
+  const response=await fetch(url,{
+   method:"GET",
+   signal:controller.signal,
+   cache:"no-store"
+  });
 
-  const data=await response.json();
+  const raw=await response.text();
+  let data;
+
+  try{
+   data=JSON.parse(raw);
+  }catch(e){
+   throw new Error("Worker returned an invalid response. Please try again.");
+  }
 
   console.log("WORKER FULL RESPONSE:",data);
 
-  if(!response.ok || data.error){
-
-   throw new Error(data.error || "Worker request failed");
-
+  if(!response.ok||data.status==="error"||data.error){
+   throw new Error(data.error||("Worker HTTP Error: "+response.status));
   }
 
   if(!data.analysis){
-
    throw new Error("Analysis data missing from Worker response.");
-
   }
 
-  showAnalysis(data,symbol,interval,output,page);
+  showAnalysis(data,symbol,interval,output);
 
  }catch(error){
-
   console.error("WORKER ERROR:",error);
 
-  output.innerHTML=
-  "<b style='color:#ff6868'>CONNECTION ERROR</b><br>"+
-  escapeHTML(error.message)+
-  "<br><br>Please check Worker status and internet connection.";
+  let message=error.message||"Unknown connection error.";
 
+  if(error.name==="AbortError"){
+   message="Request timed out after 45 seconds. The Worker or AI engine took too long. Please wait a little and try again.";
+  }
+
+  output.innerHTML=`
+   <div style="color:#ff6868;font-size:19px;font-weight:bold">CONNECTION / ANALYSIS ERROR</div>
+   <p>${escapeHTML(message)}</p>
+   <p class="note">Your previous analysis was not replaced with a fake signal. Please retry after checking your internet connection.</p>
+   <button onclick="analyze('${page}')" style="width:100%;background:linear-gradient(120deg,#f8d779,#bd841d);color:#080808;font-weight:bold">↻ RETRY ANALYSIS</button>
+  `;
  }finally{
-
+  clearTimeout(timeout);
+  clearInterval(timer);
+  activeRequests[page]=false;
   button.disabled=false;
   button.textContent="✦ START MARKET ANALYSIS ✦";
-
  }
-
 }
 
 /* INITIAL SETUP */
-
 ["qx","tv"].forEach(page=>{
-
- document.getElementById(page+"Duration")
- .addEventListener("change",event=>{
-
+ document.getElementById(page+"Duration").addEventListener("change",event=>{
   document.getElementById(page+"Custom").style.display=
   event.target.value==="custom"?"block":"none";
-
  });
 
- document.getElementById(page+"Time")
- .addEventListener("change",()=>loadChart(page));
-
+ document.getElementById(page+"Time").addEventListener("change",()=>loadChart(page));
  updatePairs(page);
-
 });
-
 </script>
 
 </body>
