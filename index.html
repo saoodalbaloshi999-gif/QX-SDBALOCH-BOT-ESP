@@ -1,779 +1,831 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#080a10">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SD BALOCH QX BOT</title>
-
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <style>
 :root{
-  --bg:#070910;
-  --panel:#10131d;
-  --panel2:#151927;
-  --gold:#d6ad52;
-  --gold2:#ffe4a0;
-  --text:#f5f1e8;
-  --muted:#9298a8;
-  --green:#21d99a;
-  --red:#ff5369;
-  --blue:#68aaff;
-  --border:rgba(214,173,82,.27);
+ color-scheme:dark;
+ --g:#D6AD55;
+ --l:#F4D58D;
+ --d:#8B682A;
+ --a:0deg;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
 body{
- margin:0;background:
- radial-gradient(ellipse at 50% -15%,#34301f 0%,transparent 48%),
- radial-gradient(ellipse at 100% 55%,#131b31 0%,transparent 40%),
- var(--bg);
- color:var(--text);
- font-family:Arial,Helvetica,sans-serif;
+ background:repeating-linear-gradient(90deg,#d6ad550d 0 1px,transparent 1px 44px),
+ radial-gradient(circle at 50% 0,#3a2a0c,#0A0D14 320px,#050608) fixed;
+ color:#F5F5F5;
+ font:500 16px Rajdhani,sans-serif;
  min-height:100vh;
 }
-button,select,input{font:inherit}
-button{cursor:pointer}
-.app{max-width:1150px;margin:auto;padding:14px}
-.header{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;padding:17px;
- border:1px solid var(--border);border-radius:18px;
- background:linear-gradient(135deg,#171a25,#0b0d15);
- box-shadow:0 8px 30px #0008,inset 0 1px #ffffff12;
+main{
+ max-width:480px;
+ margin:auto;
+ padding:calc(12px + env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom));
 }
-.brand{display:flex;align-items:center;gap:12px}
+header{text-align:center}
 .logo{
- width:54px;height:54px;border-radius:15px;
- display:grid;place-items:center;
- font-weight:1000;font-size:23px;color:#17120a;
- background:linear-gradient(145deg,#fff0b8,#c18b2d 55%,#f9dc91);
- box-shadow:0 0 22px #d6ad5240,inset 0 2px 5px #fff9;
+ width:110px;
+ height:110px;
+ margin:14px auto;
+ border-radius:50%;
+ display:grid;
+ place-content:center;
+ border:5px double var(--l);
+ background:radial-gradient(circle,#4a3612,#0b0905 70%);
+ box-shadow:0 0 28px #d6ad5599,inset 0 0 18px var(--d);
+ animation:glow 3s infinite;
+ color:var(--g);
+ position:relative;
+ overflow:visible;
 }
-.brand h1{font-size:17px;margin:0;color:var(--gold2);letter-spacing:1.3px}
-.brand small{display:block;color:var(--muted);font-size:10px;margin-top:5px;letter-spacing:2px}
-.status{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.pill{
- padding:7px 9px;border:1px solid var(--border);
- border-radius:30px;font-size:10px;color:var(--gold2);
- background:#090b12;
+.logo b,h1{
+ font-family:Cinzel,serif;
+ background:linear-gradient(#fff3c9,var(--g) 55%,var(--d));
+ -webkit-background-clip:text;
+ color:transparent;
 }
-.pill b{color:var(--green)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-.tab{
- padding:14px;border:1px solid var(--border);border-radius:12px;
- background:#111520;color:#b7b9c0;font-weight:900;letter-spacing:1px;
+.logo b{
+ font-size:46px;
+ display:block;
+ animation:flip 6s ease-in-out infinite;
 }
-.tab.active{
- color:#1a1408;background:linear-gradient(135deg,#ffe6a3,#b9862e);
- box-shadow:0 5px 22px #d6ad5230;
+h1{
+ font-size:27px;
+ margin-top:10px;
+ background-image:linear-gradient(100deg,#8B682A,#D6AD55 35%,#fff8df 50%,#D6AD55 65%,#8B682A);
+ background-size:250% 100%;
+ animation:shine 4s linear infinite;
 }
-.page{display:none}
-.page.active{display:block}
-.card{
- background:linear-gradient(145deg,#151927,#0c0f18);
- border:1px solid var(--border);border-radius:16px;
- padding:15px;margin-bottom:13px;
- box-shadow:0 8px 25px #0005,inset 0 1px #ffffff08;
+header p{
+ color:var(--l);
+ letter-spacing:3px;
+ font-size:12px;
 }
-.card h2,.card h3{
- color:var(--gold2);font-size:13px;letter-spacing:1px;
- margin:0 0 14px;
+#status{
+ border:1px solid var(--g);
+ border-radius:30px;
+ padding:6px;
+ margin:12px 0;
+ color:var(--l);
+ box-shadow:0 0 12px #d6ad5566;
+ background:linear-gradient(90deg,#00FF9C22,#FF315822,#00A8FF22,#00FF9C22) 0 0/300% 100%;
+ animation:shine 6s linear infinite;
 }
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 7px}
-select,input{
- width:100%;height:43px;border-radius:9px;
- border:1px solid #343747;background:#090d16;color:#fff;
- padding:0 10px;outline:none;
+.card,.stat{
+ border:1.5px solid var(--g);
+ border-radius:14px;
+ background:linear-gradient(160deg,#1c1710,#0d0e12);
+ box-shadow:0 0 14px #d6ad5540,inset 0 1px #f4d58d55;
+ padding:14px;
+ margin:12px 0;
+ overflow-wrap:anywhere;
+ position:relative;
+ isolation:isolate;
+ animation:led 4s infinite;
 }
-select:focus,input:focus{border-color:var(--gold)}
-.full{grid-column:1/-1}
-.primary{
- width:100%;border:0;border-radius:11px;padding:15px;
- font-weight:1000;letter-spacing:1.5px;color:#171108;
- background:linear-gradient(120deg,#fce5a5,#bd8c36,#f5d78e);
- box-shadow:0 5px 22px #d6ad5230;
+/* NEW: Straight 3D rounded perimeter animation */
+.card::before,.stat::before{
+ content:"";
+ position:absolute;
+ inset:-2px;
+ border-radius:inherit;
+ padding:2px;
+ pointer-events:none;
+ z-index:-1;
+ background:conic-gradient(
+  from var(--a),
+  transparent 0deg,
+  #D6AD55 55deg,
+  #FFF1BD 90deg,
+  transparent 135deg,
+  #00A8FF 190deg,
+  #D6AD55 245deg,
+  transparent 300deg
+ );
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask-composite:exclude;
+ animation:orbit 4s linear infinite;
+ filter:drop-shadow(0 0 5px #D6AD55);
 }
-.primary:disabled{opacity:.55}
-.secondary{
- border:1px solid var(--border);border-radius:9px;
- padding:10px 13px;background:#151a27;color:var(--gold2);
+.card::after,.stat::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ pointer-events:none;
+ z-index:-1;
+ box-shadow:inset 0 0 12px #D6AD5522;
 }
-.signalbox{
- text-align:center;padding:23px 12px;border-radius:15px;
- border:1px solid var(--border);
- background:radial-gradient(ellipse at top,#29251a,#10131d 65%);
+@property --a{
+ syntax:"<angle>";
+ inherits:false;
+ initial-value:0deg;
 }
-.signal{
- font-size:38px;font-weight:1000;letter-spacing:2px;
- color:#aab0bd;margin:8px;
+@keyframes orbit{
+ to{--a:360deg}
 }
-.signal.UP{color:var(--green);text-shadow:0 0 22px #21d99a55}
-.signal.DOWN{color:var(--red);text-shadow:0 0 22px #ff536955}
-.signal.WAIT{color:var(--gold2)}
-.sub{font-size:11px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.grid>*{min-width:0}
 .stat{
- padding:12px 7px;text-align:center;border-radius:10px;
- background:#090d16;border:1px solid #282c3b;
+ margin:0;
+ background:repeating-radial-gradient(circle at 100% 0,#d6ad5533 0 3px,transparent 3px 11px),#14110b;
 }
-.stat strong{display:block;color:var(--gold2);font-size:17px;margin-bottom:5px}
-.stat span{font-size:10px;color:var(--muted)}
-.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.detail{
- padding:10px;border-radius:9px;background:#090d16;
- border:1px solid #272c3b;min-width:0;
+.stat b{
+ display:block;
+ font-size:28px;
+ color:var(--l);
 }
-.detail span{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
-.detail b{font-size:12px;overflow-wrap:anywhere}
-.chartwrap{
- width:100%;height:230px;background:#080c14;
- border:1px solid #303344;border-radius:12px;overflow:hidden;
+h2{
+ font-size:18px;
+ color:#1a1204;
+ background:linear-gradient(90deg,var(--d),var(--l),var(--d));
+ margin:-14px -14px 10px;
+ padding:8px 14px;
+ border-radius:12px 12px 0 0;
 }
-canvas{width:100%;height:100%;display:block}
-.timer{
- font-size:25px;font-weight:900;color:var(--gold2);
- text-align:center;padding:12px;
+label{
+ display:block;
+ color:#8993A4;
+ margin-top:8px;
 }
-.progress{height:6px;border-radius:9px;background:#282c38;overflow:hidden}
-.progress div{height:100%;width:0;background:linear-gradient(90deg,#bd8c36,#ffe6a3)}
-table{width:100%;border-collapse:collapse;font-size:11px}
-th,td{padding:10px 6px;border-bottom:1px solid #292d3a;text-align:left}
-th{color:var(--gold2)}
-td{color:#d6d8df}
-.tablewrap{overflow:auto}
-.newsitem{padding:10px 0;border-bottom:1px solid #292d3a}
-.newsitem a{color:var(--gold2);font-size:12px;text-decoration:none}
-.newsitem p{font-size:11px;color:var(--muted);margin:5px 0}
-.good{color:var(--green)!important}
-.bad{color:var(--red)!important}
-.muted{color:var(--muted)}
-.notice{font-size:10px;line-height:1.6;color:#9298a8}
-.loader{
- display:none;text-align:center;color:var(--gold2);
- font-size:12px;padding:12px;
+select,input,button{
+ width:100%;
+ font:700 16px Rajdhani,sans-serif;
+ border-radius:10px;
+ border:1.5px solid var(--d);
+ background:#0b0c10;
+ color:#fff;
+ padding:12px;
 }
-.loader.show{display:block}
-.tvframe{width:100%;height:470px;border:0;border-radius:10px;background:#080c14}
-.footer{text-align:center;color:#777d8c;font-size:10px;padding:20px}
-@media(max-width:520px){
- .app{padding:9px}
- .header{padding:12px}
- .brand h1{font-size:13px}
- .logo{width:45px;height:45px}
- .pill{font-size:9px}
- .grid{gap:8px}
- .card{padding:12px}
- .tvframe{height:390px}
+button{cursor:pointer}
+.gold{
+ background:linear-gradient(#f4d58d,#a97f34 55%,#6e5020);
+ color:#1a1204;
+ font-size:21px;
+ margin-top:14px;
+ box-shadow:0 0 22px #d6ad5599;
+ background-size:100% 200%;
+ animation:glow 2s infinite;
+ position:relative;
+ overflow:hidden;
+}
+.gold::after{
+ content:"";
+ position:absolute;
+ top:0;
+ bottom:0;
+ width:40px;
+ left:-60px;
+ background:#fff8;
+ transform:skewX(-20deg);
+ animation:sweep 3s infinite;
+}
+button:disabled{opacity:.5}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ display:flex;
+ gap:6px;
+ padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+ background:#0A0D14f2;
+ border-top:1px solid var(--g);
+ z-index:10;
+}
+nav .on{
+ background:linear-gradient(var(--l),var(--d));
+ color:#1a1204;
+ animation:glow 2s infinite;
+}
+nav button{
+ font-size:13px;
+ padding:10px 0;
+}
+.UP{color:#00D99A}
+.DOWN{color:#FF496C}
+.WAIT{color:#F6C453}
+.big{
+ font:900 30px Cinzel,serif;
+ text-align:center;
+}
+[hidden]{display:none!important}
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:
+ radial-gradient(#f4d58d55 1px,transparent 2px) 0 0/90px 90px,
+ linear-gradient(115deg,transparent 40%,#d6ad5522,transparent 60%) 0 0/300% 100%;
+ animation:drift 14s linear infinite;
+}
+body::after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:
+ radial-gradient(circle,#ffd97a 0 1.5px,transparent 3px) 20px 0/130px 170px,
+ radial-gradient(circle,#00ff9c88 0 1px,transparent 3px) 70px 60px/190px 230px;
+ animation:rise 18s linear infinite;
+}
+@keyframes drift{
+ to{background-position:90px -180px,300% 0}
+}
+@keyframes rise{
+ to{background-position:20px -1700px,70px -2240px}
+}
+@keyframes glow{
+ 50%{box-shadow:0 0 28px currentColor}
+}
+@keyframes shine{
+ to{background-position:-250% 0}
+}
+@keyframes sweep{
+ 60%,100%{left:120%}
+}
+@keyframes led{
+ 50%{
+  border-color:#fff1bd;
+  box-shadow:0 0 24px #d6ad5599,inset 0 0 14px #d6ad5533;
+ }
+}
+@keyframes flip{
+ 0%,80%,100%{transform:perspective(300px) rotateY(0)}
+ 90%{transform:perspective(300px) rotateY(180deg)}
+}
+#scan{
+ width:70px;
+ height:70px;
+ margin:16px auto 4px;
+ border:4px solid #00A8FF33;
+ border-top-color:#00A8FF;
+ border-radius:50%;
+ box-shadow:0 0 20px #00A8FF;
+ animation:spin 1s linear infinite;
+}
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+.dots i{
+ display:inline-block;
+ width:8px;
+ height:8px;
+ margin:0 3px;
+ border-radius:50%;
+ background:currentColor;
+ color:#00FF9C;
+ box-shadow:0 0 12px;
+ animation:blink 1.2s infinite;
+}
+.dots i:nth-child(2){animation-delay:.2s;color:#FF3158}
+.dots i:nth-child(3){animation-delay:.4s;color:#00A8FF}
+@keyframes blink{
+ 40%{opacity:.15;transform:scale(.6)}
+}
+#result{
+ border-color:currentColor;
+ animation:glow 2s infinite;
+}
+#result.UP{color:#00FF9C}
+#result.DOWN{color:#FF3158}
+#result.WAIT{color:#F6C453}
+#result .big:first-child{
+ animation:bounce 1.2s infinite;
+ text-shadow:0 0 18px currentColor;
+}
+@keyframes bounce{
+ 50%{transform:translateY(-6px)}
+}
+.fab{
+ position:fixed;
+ right:14px;
+ bottom:calc(84px + env(safe-area-inset-bottom));
+ width:54px;
+ height:54px;
+ border-radius:50%;
+ display:grid;
+ place-content:center;
+ background:#25D366;
+ color:#25D366;
+ animation:glow 1.8s infinite;
+ z-index:5;
+}
+a{color:var(--l)}
+section:not([hidden])>*{
+ animation:enter .5s both;
+}
+@keyframes enter{
+ from{opacity:0;transform:translateY(16px) scale(.97)}
+}
+button{transition:transform .15s}
+button:active{transform:scale(.96)}
+.off *,.off *::before,.off *::after{
+ animation:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+ *,body::before,body::after{
+  animation:none!important;
+  scroll-behavior:auto!important;
+ }
 }
 </style>
 </head>
-
 <body>
-<div class="app">
-
-<header class="header">
- <div class="brand">
-  <div class="logo">SD</div>
-  <div>
-   <h1>SD BALOCH QX BOT</h1>
-   <small>AI MARKET ANALYSIS ENGINE</small>
-  </div>
- </div>
- <div class="status">
-  <div class="pill">ENGINE <b id="engineStatus">CHECKING</b></div>
-  <div class="pill">AI <b id="aiStatus">CHECKING</b></div>
- </div>
+<main>
+<header>
+ <div class="logo"><b>SD</b></div>
+ <h1>SD BALOCH QX BOT</h1>
+ <p>SMART AI MARKET INTELLIGENCE</p>
+ <span class="dots"><i></i><i></i><i></i></span>
+ <div id="status">Connecting…</div>
 </header>
-
-<div class="tabs">
- <button class="tab active" onclick="showPage('signalPage',this)">QX SIGNAL</button>
- <button class="tab" onclick="showPage('tradePage',this)">TRADE VIEW</button>
-</div>
-
-<!-- SIGNAL PAGE -->
-<section class="page active" id="signalPage">
-
+<section id="home">
  <div class="card">
-  <h2>MARKET CONFIGURATION</h2>
-  <div class="grid">
-
-   <div class="field">
-    <label>MARKET CATEGORY</label>
-    <select id="category" onchange="updatePairs()">
-     <option value="forex">Forex</option>
-     <option value="crypto">Crypto</option>
-     <option value="commodities">Commodities</option>
-     <option value="metals">Gold / Silver / Metals</option>
-     <option value="indices">Indices</option>
-     <option value="otc">OTC Market</option>
-    </select>
-   </div>
-
-   <div class="field">
-    <label>TRADING PAIR</label>
-    <select id="pair"></select>
-   </div>
-
-   <div class="field">
-    <label>TIMEFRAME</label>
-    <select id="timeframe">
-     <option value="1min">1 Minute</option>
-     <option value="5min">5 Minutes</option>
-     <option value="15min">15 Minutes</option>
-     <option value="30min">30 Minutes</option>
-     <option value="1h">1 Hour</option>
-     <option value="4h">4 Hours</option>
-     <option value="1day">1 Day</option>
-    </select>
-   </div>
-
-   <div class="field">
-    <label>SIGNAL EXPIRY</label>
-    <select id="expiry">
-     <option value="60">1 Minute</option>
-     <option value="90">1.5 Minutes</option>
-     <option value="120">2 Minutes</option>
-     <option value="180">3 Minutes</option>
-     <option value="300">5 Minutes</option>
-     <option value="600">10 Minutes</option>
-     <option value="900">15 Minutes</option>
-     <option value="1800">30 Minutes</option>
-     <option value="3600">60 Minutes</option>
-    </select>
-   </div>
-
-   <div class="field">
-    <label>ANALYSIS MODE</label>
-    <select id="mode">
-     <option value="balanced">Balanced</option>
-     <option value="strict">Strict</option>
-    </select>
-   </div>
-
-   <div class="field">
-    <label>CUSTOM SYMBOL (OPTIONAL)</label>
-    <input id="customSymbol" placeholder="Example: EUR/USD">
-   </div>
-
-   <div class="full">
-    <button class="primary" id="analyzeBtn" onclick="runAnalysis()">
-     ✦ GENERATE AI SIGNAL ✦
-    </button>
-    <div class="loader" id="loader">Analyzing real market candles and AI verification...</div>
-   </div>
-
-  </div>
+  <h2>Engine status</h2>
+  <div id="health">Checking…</div>
  </div>
-
- <div class="card">
-  <h2>LIVE SIGNAL RESULT</h2>
-  <div class="signalbox">
-   <div class="sub" id="resultPair">SELECT YOUR MARKET</div>
-   <div class="signal WAIT" id="signalDirection">WAIT</div>
-   <div class="sub" id="signalReason">Your analysis result will appear here.</div>
-   <div class="timer" id="countdown">--:--</div>
-   <div class="progress"><div id="timerProgress"></div></div>
-   <p class="notice" id="timerNote">Timer starts when a valid directional signal is received.</p>
-  </div>
-  <br>
-  <div class="stats">
-   <div class="stat"><strong id="entryPrice">--</strong><span>ENTRY PRICE</span></div>
-   <div class="stat"><strong id="strength">--</strong><span>EVIDENCE AGREEMENT</span></div>
-   <div class="stat"><strong id="source">--</strong><span>DATA SOURCE</span></div>
-  </div>
+ <div class="grid">
+  <div class="stat">Settled signals<b id="sSet">N/A</b></div>
+  <div class="stat">Recorded win rate<b id="sRate">N/A</b></div>
+  <div class="stat">Wins / Losses<b id="sWL">N/A</b></div>
+  <div class="stat">Pending<b id="sPen">N/A</b></div>
  </div>
-
  <div class="card">
-  <h2>MARKET CANDLE CHART</h2>
-  <div class="chartwrap"><canvas id="candleChart"></canvas></div>
-  <p class="notice">Chart uses candles returned by the analysis API. It is not a broker execution chart.</p>
+  <h2>Performance by market</h2>
+  <div id="perf">No settled signals yet</div>
  </div>
-
  <div class="card">
-  <h2>TECHNICAL ANALYSIS</h2>
-  <div class="detailgrid">
-   <div class="detail"><span>TREND</span><b id="trend">--</b></div>
-   <div class="detail"><span>AI VERIFICATION</span><b id="aiDecision">--</b></div>
-   <div class="detail"><span>RSI 14</span><b id="rsi">--</b></div>
-   <div class="detail"><span>ADX 14</span><b id="adx">--</b></div>
-   <div class="detail"><span>MACD HISTOGRAM</span><b id="macd">--</b></div>
-   <div class="detail"><span>REVERSAL RISK</span><b id="risk">--</b></div>
-   <div class="detail"><span>EMA 9 / 20</span><b id="ema">--</b></div>
-   <div class="detail"><span>MARKET CONDITION</span><b id="condition">--</b></div>
-   <div class="detail"><span>BULLISH VOTES</span><b id="bullVotes">--</b></div>
-   <div class="detail"><span>BEARISH VOTES</span><b id="bearVotes">--</b></div>
-   <div class="detail"><span>DATA QUALITY</span><b id="quality">--</b></div>
-   <div class="detail"><span>CANDLE COUNT</span><b id="candleCount">--</b></div>
-  </div>
-  <br>
-  <div class="detail">
-   <span>AI REASON</span>
-   <b id="aiReason">Waiting for analysis...</b>
-  </div>
-  <br>
-  <div class="detail">
-   <span>TECHNICAL EVIDENCE</span>
-   <b id="evidence">--</b>
-  </div>
- </div>
-
- <div class="card">
-  <h2>RECENT SIGNAL HISTORY</h2>
-  <div class="tablewrap">
-   <table>
-    <thead><tr><th>PAIR</th><th>MARKET</th><th>SIGNAL</th><th>ENTRY</th><th>RESULT</th></tr></thead>
-    <tbody id="historyBody"><tr><td colspan="5">Loading history...</td></tr></tbody>
-   </table>
-  </div>
- </div>
-
- <div class="card">
-  <h2>PERFORMANCE STATISTICS</h2>
-  <div class="stats">
-   <div class="stat"><strong id="totalSignals">0</strong><span>TOTAL</span></div>
-   <div class="stat"><strong id="wins">0</strong><span>WINS</span></div>
-   <div class="stat"><strong id="losses">0</strong><span>LOSSES</span></div>
-  </div>
-  <p class="notice" id="statsNote">Results are only displayed when the backend has recorded them.</p>
- </div>
-
- <div class="card">
-  <h2>MARKET NEWS</h2>
-  <div id="newsBox" class="notice">News will load after selecting a market.</div>
+  <h2>Latest news</h2>
+  <button id="loadNews">Load news</button>
+  <div id="news"></div>
  </div>
 </section>
-
-<!-- TRADE VIEW PAGE -->
-<section class="page" id="tradePage">
+<section id="signal" hidden>
  <div class="card">
-  <h2>TRADE VIEW CONFIGURATION</h2>
+  <h2>QX market configuration</h2>
+  <label>Market<select id="market"></select></label>
+  <label>Pair<select id="symbol"></select></label>
   <div class="grid">
-   <div class="field">
-    <label>MARKET CATEGORY</label>
-    <select id="tradeCategory" onchange="updateTradePairs()">
-     <option value="forex">Forex</option>
-     <option value="crypto">Crypto</option>
-     <option value="commodities">Commodities</option>
-     <option value="metals">Gold / Silver / Metals</option>
-     <option value="indices">Indices</option>
-     <option value="otc">OTC</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>PAIR</label>
-    <select id="tradePair"></select>
-   </div>
-   <div class="field full">
-    <button class="secondary" onclick="loadTradeChart()">LOAD TRADINGVIEW CHART</button>
-   </div>
+   <label>Timeframe<select id="timeframe"></select></label>
+   <label>Expiry (seconds)<select id="expiry"></select></label>
   </div>
+  <label>Analysis mode
+   <select id="mode">
+    <option>BALANCED</option>
+    <option>CONSERVATIVE</option>
+    <option>STRICT</option>
+   </select>
+  </label>
+  <button class="gold" id="go">GENERATE QX SIGNAL</button>
  </div>
+ <div id="scan" hidden></div>
+ <p id="wait" class="dots" hidden style="text-align:center"><i></i><i></i><i></i></p>
+ <div class="card" id="result" hidden></div>
+</section>
+<section id="chart" hidden>
  <div class="card">
-  <h2>TRADINGVIEW MARKET CHART</h2>
-  <div id="tvContainer">
-   <p class="notice">Select a supported normal-market symbol to load its TradingView chart.</p>
-  </div>
-  <p class="notice">TradingView is displayed as a visual reference. Signal calculations use the Worker data provider, not TradingView.</p>
- </div>
- <div class="card">
-  <h2>TRADE ANALYSIS</h2>
-  <button class="primary" onclick="runTradeAnalysis()">ANALYZE THIS MARKET</button>
-  <div class="signalbox" style="margin-top:12px">
-   <div class="signal WAIT" id="tradeDirection">WAIT</div>
-   <div class="sub" id="tradeReason">Run analysis to view the result.</div>
-  </div>
+  <h2>Trade view chart</h2>
+  <select id="cSym"></select>
+  <select id="cTf"></select>
+  <button class="gold" id="draw">LOAD CHART</button>
+  <div id="cMsg"></div>
+  <div id="box" style="height:320px"></div>
  </div>
 </section>
-
-<div class="footer">
- SD BALOCH QX BOT · AI ANALYTICAL ENGINE · NOT FINANCIAL ADVICE
-</div>
-</div>
-
+<section id="history" hidden>
+ <div class="card">
+  <h2>Signal history (last 50)</h2>
+  <select id="filter">
+   <option>ALL</option>
+   <option>WIN</option>
+   <option>LOSS</option>
+   <option>DRAW</option>
+   <option>PENDING</option>
+  </select>
+  <div id="list">No data loaded</div>
+ </div>
+ <button id="refresh">Refresh and settle</button>
+</section>
+<section id="settings" hidden>
+ <div class="card">
+  <h2>Settings</h2>
+  <button id="anim">Animation on/off</button>
+  <p>Backend connects automatically.</p>
+  <p>Email: <a href="mailto:sdbuzdar999@gmail.com">sdbuzdar999@gmail.com</a></p>
+  <p>WhatsApp: <a href="https://wa.me/79991998622">+7 (999) 199-86-22</a></p>
+ </div>
+</section>
+</main>
+<a class="fab" href="https://wa.me/79991998622" target="_blank" rel="noopener" aria-label="WhatsApp">
+ <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+  <path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.5z"/>
+  <path d="M8.5 8c0 4 3.5 7.5 7.5 7.5l1-2-2.5-1-1 1c-1.500-.6-2.400-1.5-3-3l1-1-1-2.5z" fill="#fff" stroke="none"/>
+ </svg>
+</a>
+<nav>
+ <button data-tab="home" class="on">⌂<br>Home</button>
+ <button data-tab="signal">◈<br>QX Signal</button>
+ <button data-tab="chart">▥<br>Trade View</button>
+ <button data-tab="history">☰<br>History</button>
+ <button data-tab="settings">⚙<br>Settings</button>
+</nav>
 <script>
-const API="https://sd-baloch-ai-engine.saoodalbaloshi999.workers.dev";
-
-const PAIRS={
- forex:[
-  ["EUR/USD","EUR/USD"],["GBP/USD","GBP/USD"],
-  ["USD/JPY","USD/JPY"],["USD/CHF","USD/CHF"],
-  ["AUD/USD","AUD/USD"],["USD/CAD","USD/CAD"],
-  ["NZD/USD","NZD/USD"],["EUR/GBP","EUR/GBP"],
-  ["EUR/JPY","EUR/JPY"],["GBP/JPY","GBP/JPY"],
-  ["AUD/JPY","AUD/JPY"],["EUR/CHF","EUR/CHF"],
-  ["GBP/CHF","GBP/CHF"],["CAD/JPY","CAD/JPY"],
-  ["CHF/JPY","CHF/JPY"],["AUD/CAD","AUD/CAD"],
-  ["NZD/JPY","NZD/JPY"]
- ],
- crypto:[
-  ["BTC/USD","BTC/USD"],["ETH/USD","ETH/USD"],
-  ["BNB/USD","BNB/USD"],["XRP/USD","XRP/USD"],
-  ["SOL/USD","SOL/USD"],["ADA/USD","ADA/USD"],
-  ["DOGE/USD","DOGE/USD"],["LTC/USD","LTC/USD"],
-  ["BCH/USD","BCH/USD"],["LINK/USD","LINK/USD"]
- ],
- commodities:[
-  ["WTI Oil","WTI"],["Brent Oil","BRENT"],
-  ["Natural Gas","NG"],["Copper","XCU/USD"]
- ],
- metals:[
-  ["Gold","XAU/USD"],["Silver","XAG/USD"],
-  ["Platinum","XPT/USD"],["Palladium","XPD/USD"]
- ],
- indices:[
-  ["S&P 500","SPX"],["Nasdaq 100","NDX"],
-  ["Dow Jones","DJI"],["DAX","DAX"]
- ],
- otc:[
-  ["EUR/USD OTC","EURUSD_otc"],["GBP/USD OTC","GBPUSD_otc"],
-  ["USD/JPY OTC","USDJPY_otc"],["AUD/USD OTC","AUDUSD_otc"],
-  ["USD/CAD OTC","USDCAD_otc"],["GBP/JPY OTC","GBPJPY_otc"]
- ]
+'use strict';
+const $ = id => document.getElementById(id);
+const PAIRS = {
+ Forex:'EUR/USD GBP/USD USD/JPY USD/CHF AUD/USD USD/CAD NZD/USD EUR/GBP EUR/JPY GBP/JPY AUD/JPY EUR/CHF GBP/CHF CAD/JPY CHF/JPY AUD/CAD NZD/JPY',
+ Crypto:'BTC/USD ETH/USD BNB/USD XRP/USD SOL/USD ADA/USD DOGE/USD LTC/USD BCH/USD LINK/USD',
+ Metals:'XAU/USD XAG/USD XPT/USD XPD/USD',
+ Commodities:'WTI BRENT NG XCU/USD',
+ Indices:'SPX NDX DJI DAX',
+ OTC:'EURUSD_otc GBPUSD_otc USDJPY_otc AUDUSD_otc USDCAD_otc GBPJPY_otc'
 };
-
-let latestData=null;
-let timerInterval=null;
-let timerEnd=0;
-let timerStart=0;
-
-function showPage(id,btn){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- btn.classList.add("active");
-}
-
-function fillPairs(selectId,category){
- const select=document.getElementById(selectId);
- select.innerHTML="";
- (PAIRS[category]||[]).forEach(([label,value])=>{
-  const o=document.createElement("option");
-  o.textContent=label;o.value=value;select.appendChild(o);
+const API='https://sd-baloch-ai-engine.saoodalbaloshi999.workers.dev';
+const fill=(id,items)=>{
+ $(id).replaceChildren(...items.map(v=>new Option(v,v)));
+};
+const get=k=>{
+ try{return localStorage.getItem(k)||''}
+ catch{return ''}
+};
+const put=(k,v)=>{
+ try{localStorage.setItem(k,v)}
+ catch{}
+};
+const el=(text,cls='')=>
+ Object.assign(document.createElement('div'),{
+  textContent:String(text??''),
+  className:cls
  });
-}
-function updatePairs(){fillPairs("pair",document.getElementById("category").value)}
-function updateTradePairs(){fillPairs("tradePair",document.getElementById("tradeCategory").value)}
-
-function getMarket(category){return category==="otc"?"otc":"normal"}
-
-function selectedConfig(){
- const category=document.getElementById("category").value;
- return {
-  category,
-  market:getMarket(category),
-  symbol:document.getElementById("customSymbol").value.trim()||
-    document.getElementById("pair").value,
-  timeframe:document.getElementById("timeframe").value,
-  expiry:Number(document.getElementById("expiry").value),
-  mode:document.getElementById("mode").value
- };
-}
-
-async function api(path){
- const response=await fetch(API+path,{cache:"no-store"});
- const data=await response.json();
- if(!response.ok||data.ok===false)throw new Error(data.error||"API request failed");
- return data;
-}
-
-async function runAnalysis(){
- const c=selectedConfig();
- const btn=document.getElementById("analyzeBtn");
- btn.disabled=true;
- document.getElementById("loader").classList.add("show");
- document.getElementById("signalReason").textContent="Analyzing...";
+let timer=null;
+let chart=null;
+let bad=[];
+fill('market',Object.keys(PAIRS));
+fill('timeframe',['1min','5min','15min','30min','1h','4h','1day']);
+fill('expiry',[60,90,120,180,300,600,900,1800,3600]);
+const pairs=()=>{
+ const market=$('market').value;
+ fill('symbol',(PAIRS[market]||'').split(' ').filter(Boolean));
+ mask();
+};
+const mask=()=>{
+ [...$('symbol').options].forEach(o=>{
+  const unavailable=bad.includes(o.value);
+  o.disabled=unavailable;
+  o.text=unavailable?o.value+' (unavailable)':o.value;
+ });
+};
+async function call(path){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),45000);
  try{
-  const q=new URLSearchParams({
-   market:c.market,symbol:c.symbol,interval:c.timeframe,
-   expiry:String(c.expiry),mode:c.mode
+  const response=await fetch(API+path,{
+   method:'GET',
+   headers:{'Accept':'application/json'},
+   signal:controller.signal,
+   cache:'no-store'
   });
-  const d=await api("/analyze?"+q.toString());
-  latestData=d;
-  renderAnalysis(d,c);
-  if(d.signal?.direction==="UP"||d.signal?.direction==="DOWN"){
-   startTimer(c.expiry);
-  }else{
-   stopTimer();
+  const raw=await response.text();
+  let data;
+  try{
+   data=JSON.parse(raw);
+  }catch{
+   throw new Error('Server returned invalid JSON. HTTP '+response.status);
   }
-  loadHistory();
-  loadStats();
-  loadNews(c.symbol);
- }catch(e){
-  showError(e.message);
+  if(!response.ok){
+   throw new Error(
+    (data.error||'HTTP '+response.status)+
+    (data.message?': '+data.message:'')
+   );
+  }
+  return data;
  }finally{
-  btn.disabled=false;
-  document.getElementById("loader").classList.remove("show");
+  clearTimeout(timeout);
  }
 }
-
-function renderAnalysis(d,c){
- const a=d.analysis||{};
- const s=d.signal||{};
- const ai=d.aiAnalysis||{};
- const ind=a.indicators||{};
- const direction=s.direction||a.signal||"WAIT";
-
- document.getElementById("resultPair").textContent=
-  c.symbol+" · "+c.timeframe+" · "+c.expiry+" SEC";
-
- const directionEl=document.getElementById("signalDirection");
- directionEl.textContent=direction;
- directionEl.className="signal "+direction;
-
- document.getElementById("signalReason").textContent=
-  a.signalReason||a.signalReasonText||"Analysis completed.";
-
- document.getElementById("entryPrice").textContent=
-  formatPrice(s.entryPrice??a.entryPrice);
-
- document.getElementById("strength").textContent=
-  a.strengthPercent==null?"--":a.strengthPercent+"%";
-
- document.getElementById("source").textContent=
-  d.dataQuality?.source||"--";
-
- document.getElementById("trend").textContent=a.trend||"--";
- document.getElementById("aiDecision").textContent=
-  ai.ok?ai.decision+" · "+ai.strength:d.aiStatus||"ERROR";
-
- document.getElementById("rsi").textContent=fmt(ind.rsi14);
- document.getElementById("adx").textContent=fmt(ind.adx14);
- document.getElementById("macd").textContent=fmt(ind.macd?.histogram);
- document.getElementById("ema").textContent=
-  fmt(ind.ema9)+" / "+fmt(ind.ema20);
- document.getElementById("risk").textContent=
-  ai.reversalRisk||a.reversalRisk||"--";
- document.getElementById("condition").textContent=
-  ai.marketCondition||"--";
- document.getElementById("bullVotes").textContent=a.bullishVotes??"--";
- document.getElementById("bearVotes").textContent=a.bearishVotes??"--";
- document.getElementById("quality").textContent=
-  d.dataQuality?.status||"--";
- document.getElementById("candleCount").textContent=
-  d.dataQuality?.candleCount??"--";
- document.getElementById("aiReason").textContent=
-  ai.reason||"AI reason unavailable";
- document.getElementById("evidence").textContent=
-  Array.isArray(a.evidence)?a.evidence.join(" · "):"--";
-
- document.getElementById("aiStatus").textContent=d.aiStatus||"UNKNOWN";
- drawCandles(pickCandles(d));
- document.getElementById("tradeDirection").textContent=direction;
- document.getElementById("tradeReason").textContent=
-  a.signalReason||"Analysis completed.";
-}
-
-function fmt(v){return v==null||!Number.isFinite(Number(v))?"--":Number(v).toFixed(4)}
-function formatPrice(v){
- if(v==null)return "--";
- const n=Number(v);
- return Number.isFinite(n)?n.toFixed(n>100?3:5):"--";
-}
-
-function showError(message){
- document.getElementById("signalDirection").textContent="ERROR";
- document.getElementById("signalDirection").className="signal DOWN";
- document.getElementById("signalReason").textContent=message;
- document.getElementById("aiReason").textContent=message;
-}
-
-function pickCandles(d){
- return d.candles||d.marketData?.candles||
-  d.data?.candles||d.analysis?.candles||[];
-}
-
-function drawCandles(candles){
- const canvas=document.getElementById("candleChart");
- const ctx=canvas.getContext("2d");
- const rect=canvas.getBoundingClientRect();
- const ratio=window.devicePixelRatio||1;
- canvas.width=Math.max(1,rect.width*ratio);
- canvas.height=Math.max(1,rect.height*ratio);
- ctx.scale(ratio,ratio);
- const w=rect.width,h=rect.height;
- ctx.fillStyle="#080c14";ctx.fillRect(0,0,w,h);
- if(!Array.isArray(candles)||!candles.length){
-  ctx.fillStyle="#9298a8";ctx.font="12px Arial";
-  ctx.fillText("Candle data not supplied by API",15,30);return;
- }
- const data=candles.slice(-65);
- const max=Math.max(...data.map(c=>Number(c.high)));
- const min=Math.min(...data.map(c=>Number(c.low)));
- const range=max-min||1;
- const y=v=>h-12-((Number(v)-min)/range)*(h-24);
- ctx.strokeStyle="#222b3b";ctx.lineWidth=1;
- for(let i=0;i<5;i++){
-  const yy=12+i*(h-24)/4;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();
- }
- const step=w/data.length;
- data.forEach((c,i)=>{
-  const x=i*step+step/2;
-  const up=Number(c.close)>=Number(c.open);
-  ctx.strokeStyle=up?"#21d99a":"#ff5369";
-  ctx.fillStyle=ctx.strokeStyle;
-  ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();
-  const top=Math.min(y(c.open),y(c.close));
-  const height=Math.max(1,Math.abs(y(c.open)-y(c.close)));
-  ctx.fillRect(x-step*.28,top,Math.max(2,step*.56),height);
- });
-}
-
-function startTimer(seconds){
- stopTimer();
- timerStart=Date.now();
- timerEnd=timerStart+seconds*1000;
- function tick(){
-  const left=Math.max(0,timerEnd-Date.now());
-  const sec=Math.ceil(left/1000);
-  document.getElementById("countdown").textContent=
-   String(Math.floor(sec/60)).padStart(2,"0")+":"+
-   String(sec%60).padStart(2,"0");
-  const progress=Math.min(100,((Date.now()-timerStart)/(seconds*1000))*100);
-  document.getElementById("timerProgress").style.width=progress+"%";
-  if(left<=0){
-   clearInterval(timerInterval);
-   document.getElementById("timerNote").textContent=
-    "Expiry timer finished. Broker outcome is not verified by this timer.";
-  }
- }
- tick();timerInterval=setInterval(tick,250);
- document.getElementById("timerNote").textContent=
-  "Countdown only. This does not execute a trade or confirm WIN/LOSS.";
-}
-function stopTimer(){
- if(timerInterval)clearInterval(timerInterval);
- timerInterval=null;
- document.getElementById("countdown").textContent="--:--";
- document.getElementById("timerProgress").style.width="0%";
-}
-
-async function loadHistory(){
+async function symbols(){
  try{
-  const d=await api("/signals");
-  const rows=d.signals||[];
-  const body=document.getElementById("historyBody");
-  if(!rows.length){body.innerHTML='<tr><td colspan="5">No signals recorded yet.</td></tr>';return}
-  body.innerHTML=rows.slice(0,30).map(x=>
-   `<tr><td>${escapeHTML(x.symbol)}</td>
-   <td>${escapeHTML(x.market)}</td>
-   <td class="${x.direction==="UP"?"good":"bad"}">${escapeHTML(x.direction)}</td>
-   <td>${formatPrice(x.entry_price)}</td>
-   <td>${escapeHTML(x.result||"PENDING")}</td></tr>`
-  ).join("");
+  const j=await call('/symbols');
+  if(!Array.isArray(j.symbols))return;
+  bad=j.symbols
+   .filter(s=>s.status==='UNAVAILABLE')
+   .map(s=>s.symbol);
+  mask();
  }catch(e){
-  document.getElementById("historyBody").innerHTML=
-   '<tr><td colspan="5">History unavailable.</td></tr>';
+  console.warn('Symbols unavailable:',e.message);
  }
 }
-
-async function loadStats(){
+async function stats(){
  try{
-  const d=await api("/stats");
-  const s=d.stats||{};
-  document.getElementById("totalSignals").textContent=s.total??0;
-  document.getElementById("wins").textContent=s.wins??0;
-  document.getElementById("losses").textContent=s.losses??0;
-  document.getElementById("statsNote").textContent=d.note||
-   "Recorded database statistics.";
- }catch(e){}
-}
-
-async function loadNews(symbol){
- const box=document.getElementById("newsBox");
- box.textContent="Loading news...";
- try{
-  const d=await api("/news?symbol="+encodeURIComponent(symbol));
-  const n=d.news||{};
-  if(!n.ok){
-   box.textContent="News unavailable: "+(n.reason||"Provider unavailable");
-   return;
+  const s=await call('/stats');
+  const win=Number(s.win)||0;
+  const loss=Number(s.loss)||0;
+  const draw=Number(s.draw)||0;
+  const pending=Number(s.pending)||0;
+  const total=win+loss+draw;
+  $('sSet').textContent=total;
+  $('sWL').textContent=win+' / '+loss;
+  $('sPen').textContent=pending;
+  $('sRate').textContent=win+loss
+   ?(100*win/(win+loss)).toFixed(1)+'%'
+   :'N/A';
+  if(Array.isArray(s.markets)&&s.markets.length){
+   $('perf').replaceChildren(
+    ...s.markets.map(m=>el(
+     `${m.name}: ${m.winRate==='N/A'?'N/A':m.winRate+'%'} (W ${m.win}, L ${m.loss}, D ${m.draw})`
+    ))
+   );
   }
-  if(!n.articles?.length){box.textContent="No recent news returned.";return}
-  box.innerHTML=n.articles.map(a=>
-   `<div class="newsitem">
-   <a href="${safeURL(a.url)}" target="_blank" rel="noopener">${escapeHTML(a.title||"Market news")}</a>
-   <p>${escapeHTML(a.description||"")}</p>
-   <span class="muted">${escapeHTML(a.source||"")}</span>
-   </div>`
-  ).join("");
- }catch(e){box.textContent="News service unavailable."}
-}
-
-function escapeHTML(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function safeURL(v){
- try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:"#"}
- catch{return "#"}
-}
-
-async function runTradeAnalysis(){
- const category=document.getElementById("tradeCategory").value;
- const symbol=document.getElementById("tradePair").value;
- const q=new URLSearchParams({
-  market:getMarket(category),symbol,interval:"1min",
-  expiry:"60",mode:"balanced"
- });
- try{
-  const d=await api("/analyze?"+q.toString());
-  const direction=d.signal?.direction||d.analysis?.signal||"WAIT";
-  document.getElementById("tradeDirection").textContent=direction;
-  document.getElementById("tradeDirection").className="signal "+direction;
-  document.getElementById("tradeReason").textContent=
-   d.analysis?.signalReason||"Analysis completed.";
+  $('status').textContent='Connected'+
+   (total<100?', limited sample (under 100)':'');
  }catch(e){
-  document.getElementById("tradeDirection").textContent="ERROR";
-  document.getElementById("tradeReason").textContent=e.message;
+  $('status').textContent='Connection issue: '+e.message;
  }
 }
-
-function loadTradeChart(){
- const category=document.getElementById("tradeCategory").value;
- const symbol=document.getElementById("tradePair").value;
- const box=document.getElementById("tvContainer");
- if(category==="otc"){
-  box.innerHTML='<p class="notice">OTC TradingView chart is hidden because OTCFeed data is separate and no verified TradingView symbol mapping is configured.</p>';
-  return;
+function show(signal,analysis={}){
+ clearInterval(timer);
+ if(!signal||!signal.direction){
+  throw new Error('Worker returned an invalid signal response');
  }
- const map={
-  "EUR/USD":"FX:EURUSD","GBP/USD":"FX:GBPUSD",
-  "USD/JPY":"FX:USDJPY","USD/CHF":"FX:USDCHF",
-  "AUD/USD":"FX:AUDUSD","USD/CAD":"FX:USDCAD",
-  "NZD/USD":"FX:NZDUSD","BTC/USD":"BINANCE:BTCUSDT",
-  "ETH/USD":"BINANCE:ETHUSDT","XAU/USD":"OANDA:XAUUSD",
-  "XAG/USD":"OANDA:XAGUSD","WTI":"TVC:USOIL",
-  "BRENT":"TVC:UKOIL","SPX":"SP:SPX",
-  "NDX":"NASDAQ:NDX","DJI":"DJ:DJI","DAX":"XETR:DAX"
+ const d=signal.direction;
+ const left=el('','big');
+ $('result').hidden=false;
+ $('result').className='card '+d;
+ const lines=[
+  signal.symbol+' · '+signal.market+' · '+signal.timeframe+' · '+signal.expiry_seconds+'s',
+  'Entry (Provider Candle Proxy Price, not official Quotex): '+(signal.entry_price??'N/A'),
+  'Technical evidence score: '+(signal.strength??'N/A')+'/100 (not win probability)',
+  analysis.ai?'AI: '+analysis.ai.decision+', reversal risk '+analysis.ai.reversalRisk:'AI: skipped (weak technical evidence)',
+  'Data quality: '+(analysis.quality??'N/A')+' · '+(analysis.source??'N/A'),
+  'RSI '+(Number.isFinite(Number(analysis.technical?.rsi))?Number(analysis.technical.rsi).toFixed(1):'N/A')+
+  ' · ADX '+(Number.isFinite(Number(analysis.technical?.adx))?Number(analysis.technical.adx).toFixed(1):'N/A'),
+  'Patterns: '+(analysis.patterns?.join(', ')||'none'),
+  'Structure: '+(analysis.smc?.trend||'N/A')+' · '+(analysis.smc?.zone||''),
+  'AI reason: '+(analysis.ai?.reason||'not requested'),
+  'Higher timeframe: '+(analysis.higherTimeframe?.status||'NOT_AVAILABLE'),
+  'Rejected by: '+(analysis.reasons?.join(', ')||'none'),
+  'Created: '+(signal.created_at?new Date(signal.created_at).toLocaleString():'N/A'),
+  'ID: '+(signal.id??'N/A')
+ ];
+ $('result').replaceChildren(
+  el(({UP:'▲ UP SIGNAL',DOWN:'▼ DOWN SIGNAL',WAIT:'WAIT, NO TRADE'})[d]||d,'big '+d),
+  ...lines.map(t=>el(t)),
+  left
+ );
+ if(d==='WAIT')return;
+ put('active',JSON.stringify({signal,analysis}));
+ const tick=()=>{
+  const expiry=Number(signal.expiry_at);
+  const s=Number.isFinite(expiry)
+   ?Math.max(0,Math.ceil((expiry-Date.now())/1000))
+   :0;
+  left.textContent=s
+   ?String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')
+   :'ANALYSIS EXPIRED';
+  if(!s){
+   clearInterval(timer);
+   timer=null;
+   setTimeout(()=>call('/settle').then(stats).catch(()=>{}),75000);
+  }
  };
- const tv=map[symbol];
- if(!tv){
-  box.innerHTML='<p class="notice">No verified TradingView symbol mapping configured for this pair.</p>';
-  return;
- }
- box.innerHTML=`<iframe class="tvframe"
- src="https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(tv)}&interval=1&hidesidetoolbar=1&symboledit=0&saveimage=0&theme=dark&style=1&timezone=Etc%2FUTC"
- allowtransparency="true" scrolling="no"></iframe>`;
+ tick();
+ timer=setInterval(tick,500);
 }
-
-async function checkEngine(){
+$('market').onchange=()=>{
+ pairs();
+ const isOTC=$('market').value==='OTC';
+ fill('timeframe',isOTC
+  ?['1min']
+  :['1min','5min','15min','30min','1h','4h','1day']
+ );
+};
+$('go').onclick=async()=>{
+ const button=$('go');
+ button.disabled=true;
+ button.textContent='ANALYZING…';
+ clearInterval(timer);
+ $('result').hidden=true;
+ $('scan').hidden=false;
+ $('wait').hidden=false;
  try{
-  const d=await api("/");
-  document.getElementById("engineStatus").textContent=d.status||"ONLINE";
-  document.getElementById("aiStatus").textContent=
-   d.bindings?.AI?"READY":"MISSING";
+  const params=new URLSearchParams();
+  ['market','symbol','timeframe','expiry','mode'].forEach(k=>{
+   params.set(k,$(k).value);
+  });
+  const j=await call('/analyze?'+params.toString());
+  show(j.signal,j.analysis||{});
+  $('result').scrollIntoView({behavior:'smooth'});
+  stats();
  }catch(e){
-  document.getElementById("engineStatus").textContent="OFFLINE";
-  document.getElementById("aiStatus").textContent="UNKNOWN";
+  $('result').hidden=false;
+  $('result').className='card DOWN';
+  $('result').replaceChildren(el(e.message));
+ }finally{
+  $('scan').hidden=true;
+  $('wait').hidden=true;
+  button.disabled=false;
+  button.textContent='GENERATE QX SIGNAL';
+  symbols();
+ }
+};
+async function history(){
+ $('list').textContent='Loading…';
+ try{
+  await call('/settle').catch(()=>{});
+  const data=await call('/signals');
+  const signals=Array.isArray(data.signals)?data.signals:[];
+  const filter=$('filter').value;
+  const selected=signals.filter(s=>{
+   const result=String(s.result||'PENDING').toUpperCase();
+   return filter==='ALL'||result===filter;
+  });
+  $('list').replaceChildren(
+   ...selected.map(s=>el(
+    `${s.symbol||'N/A'} ${s.direction||'N/A'} · ${s.result||'PENDING'} · proxy entry ${s.entry_price??'—'} · proxy exit ${s.exit_price??'—'} ${s.pending_reason||''} · ${s.created_at?new Date(s.created_at).toLocaleString():'N/A'}`,
+    'card'
+   ))
+  );
+  if(!$('list').children.length){
+   $('list').textContent='No signals yet';
+  }
+  stats();
+ }catch(e){
+  $('list').textContent=e.message;
  }
 }
-
-updatePairs();
-updateTradePairs();
-checkEngine();
-loadHistory();
-loadStats();
+$('refresh').onclick=history;
+$('filter').onchange=history;
+document.querySelectorAll('[data-tab]').forEach(button=>{
+ button.onclick=()=>{
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+   b.classList.toggle('on',b===button);
+   $(b.dataset.tab).hidden=b!==button;
+  });
+  if(button.dataset.tab==='history')history();
+  if(button.dataset.tab==='chart'&&chart){
+   setTimeout(()=>{
+    try{chart.timeScale().fitContent()}catch{}
+   },100);
+  }
+ };
+});
+const motion=()=>{
+ document.body.classList.toggle('off',get('anim')==='off');
+};
+$('anim').onclick=()=>{
+ put('anim',get('anim')==='off'?'on':'off');
+ motion();
+};
+motion();
+async function health(){
+ try{
+  const j=await call('/health');
+  $('health').replaceChildren(
+   ...['ai','database','data','news'].map(k=>{
+    const ready=Boolean(j[k]);
+    return el(
+     k.toUpperCase()+': '+(ready?'configured':'missing'),
+     ready?'UP':'DOWN'
+    );
+   })
+  );
+ }catch(e){
+  $('health').textContent=e.message;
+ }
+}
+$('loadNews').onclick=async()=>{
+ const button=$('loadNews');
+ button.disabled=true;
+ button.textContent='Loading news…';
+ try{
+  const data=await call('/news');
+  const news=Array.isArray(data.news)?data.news:[];
+  $('news').replaceChildren(
+   ...news.map(n=>{
+    const p=el('');
+    const a=document.createElement('a');
+    a.textContent=n.title||'Untitled news';
+    a.href=/^https?:\/\//i.test(n.url||'')?n.url:'#';
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+    p.append(
+     a,
+     el((n.source||'Unknown source')+' · '+
+      (n.time?new Date(n.time).toLocaleString():''))
+    );
+    return p;
+   })
+  );
+  if(!news.length)$('news').textContent='No news available';
+ }catch(e){
+  $('news').textContent=e.message;
+ }finally{
+  button.disabled=false;
+  button.textContent='Load news';
+ }
+};
+const chartSymbols=[
+ ...new Set(Object.values(PAIRS).join(' ').split(' ').filter(Boolean))
+];
+fill('cSym',chartSymbols);
+fill('cTf',['1min','5min','15min','30min','1h','4h','1day']);
+$('cSym').onchange=()=>{
+ const otc=$('cSym').value.endsWith('_otc');
+ fill('cTf',otc
+  ?['1min']
+  :['1min','5min','15min','30min','1h','4h','1day']
+ );
+};
+$('draw').onclick=async()=>{
+ const button=$('draw');
+ button.disabled=true;
+ button.textContent='LOADING…';
+ $('cMsg').textContent='Loading chart data…';
+ try{
+  if(!window.LightweightCharts){
+   throw new Error('Chart library did not load');
+  }
+  const params=new URLSearchParams({
+   symbol:$('cSym').value,
+   timeframe:$('cTf').value
+  });
+  const data=await call('/market-data?'+params.toString());
+  const candles=Array.isArray(data.candles)?data.candles:[];
+  if(!candles.length){
+   throw new Error('No candle data returned by Worker');
+  }
+  chart?.remove();
+  chart=LightweightCharts.createChart($('box'),{
+   width:$('box').clientWidth,
+   height:320,
+   layout:{
+    background:{color:'#080A0D'},
+    textColor:'#F5D58B'
+   },
+   grid:{
+    vertLines:{color:'#292318'},
+    horzLines:{color:'#292318'}
+   },
+   rightPriceScale:{borderColor:'#8B682A'},
+   timeScale:{
+    timeVisible:true,
+    secondsVisible:false,
+    borderColor:'#8B682A'
+   }
+  });
+  const series=chart.addCandlestickSeries({
+   upColor:'#00FF9C',
+   downColor:'#FF3158',
+   borderUpColor:'#00FF9C',
+   borderDownColor:'#FF3158',
+   wickUpColor:'#00FF9C',
+   wickDownColor:'#FF3158'
+  });
+  series.setData(candles);
+  chart.timeScale().fitContent();
+  $('cMsg').textContent=
+   ($('cSym').value.endsWith('_otc')?'OTCFeed':'Twelve Data')+
+   ' candles (UTC) · '+candles.length+' candles';
+ }catch(e){
+  $('cMsg').textContent='CHART DATA UNAVAILABLE. '+e.message;
+ }finally{
+  button.disabled=false;
+  button.textContent='LOAD CHART';
+ }
+};
+window.addEventListener('resize',()=>{
+ if(chart){
+  try{
+   chart.applyOptions({width:$('box').clientWidth});
+  }catch{}
+ }
+});
+try{
+ const active=JSON.parse(get('active'));
+ if(active?.signal?.expiry_at>Date.now()){
+  show(active.signal,active.analysis||{});
+ }
+}catch(e){
+ console.warn('Saved signal could not be restored:',e);
+}
+pairs();
+stats();
+symbols();
+health();
 </script>
 </body>
 </html>
